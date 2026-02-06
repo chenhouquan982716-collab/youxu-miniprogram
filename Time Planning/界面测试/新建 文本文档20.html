@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>有序 YouXu - 孤独与温暖</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@200;300&display=swap');
+        
+        body {
+            font-family: 'Noto Serif SC', serif;
+            /* 80% 的孤独感底色：深邃的海底青 */
+            background: radial-gradient(circle at center, #1a2a3a 0%, #0a0f14 100%);
+            height: 100vh;
+            overflow: hidden;
+            color: rgba(255,255,255,0.8);
+        }
+
+        /* 20% 的温暖：琥珀色火种 */
+        .ember {
+            width: 6px;
+            height: 6px;
+            background: #ffb347;
+            border-radius: 50%;
+            box-shadow: 0 0 20px #ffb347, 0 0 40px #ffb347, 0 0 60px rgba(255, 179, 71, 0.4);
+            animation: fire-breath 4s infinite ease-in-out;
+        }
+
+        @keyframes fire-breath {
+            0%, 100% { transform: scale(1); opacity: 0.6; filter: blur(1px); }
+            50% { transform: scale(1.5); opacity: 1; filter: blur(0px); }
+        }
+
+        /* 背景星尘：增加孤独的宏大感 */
+        .stardust {
+            position: absolute;
+            width: 1px;
+            height: 1px;
+            background: white;
+            opacity: 0.1;
+        }
+
+        .btn-warmth {
+            background: rgba(255, 179, 71, 0.05);
+            border: 1px solid rgba(255, 179, 71, 0.2);
+            color: #ffb347;
+            letter-spacing: 0.5em;
+            transition: all 0.8s ease;
+        }
+
+        .btn-warmth:hover {
+            background: rgba(255, 179, 71, 0.15);
+            border: 1px solid rgba(255, 179, 71, 0.5);
+            box-shadow: 0 0 30px rgba(255, 179, 71, 0.2);
+        }
+    </style>
+</head>
+<body class="flex flex-col items-center justify-between py-24">
+
+    <div class="text-center space-y-3 opacity-60">
+        <p class="text-lg font-extralight tracking-[0.5em]">无论离开多久</p>
+        <p class="text-lg font-extralight tracking-[0.5em]">努力一直都在</p>
+    </div>
+
+    <div class="relative flex items-center justify-center">
+        <div class="absolute w-40 h-40 border border-white/5 rounded-full animate-spin" style="animation-duration: 20s;"></div>
+        <div class="ember"></div>
+    </div>
+
+    <div class="text-center px-10">
+        <p class="text-xs font-extralight tracking-[0.3em] text-white/30 mb-16 italic">
+            你只管去生活 那些微芒的努力我们替你守着
+        </p>
+        
+        <button class="btn-warmth px-12 py-3 rounded-sm text-xs">
+            让它悄悄发芽
+        </button>
+
+        <div class="mt-12 flex justify-center space-x-4 opacity-10">
+            <div class="w-1 h-1 bg-white rounded-full"></div>
+            <div class="w-1 h-1 bg-white rounded-full"></div>
+            <div class="w-1 h-1 bg-white rounded-full"></div>
+        </div>
+    </div>
+
+    <script>
+        // 随机生成一些微弱星尘，增加孤独的深度
+        for (let i = 0; i < 50; i++) {
+            let star = document.createElement('div');
+            star.className = 'stardust';
+            star.style.left = Math.random() * 100 + 'vw';
+            star.style.top = Math.random() * 100 + 'vh';
+            document.body.appendChild(star);
+        }
+    </script>
+</body>
+</html>

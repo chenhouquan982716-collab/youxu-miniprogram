@@ -1,0 +1,12 @@
+<view class="bottom-nav">
+  <view 
+    wx:for="{{list}}" 
+    wx:key="index" 
+    class="nav-item" 
+    data-path="{{item.pagePath}}"
+    data-index="{{index}}"
+    bindtap="switchTab"
+  >
+    <image class="nav-icon" src="{{selected === index ? item.selectedIconPath : item.iconPath}}" />
+  </view>
+</view>

@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>有序 YouXu - 情感文案预览</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        @keyframes float { 0%, 100% { transform: translateY(0px); opacity: 0.8; } 50% { transform: translateY(-20px); opacity: 1; } }
+        .bg-morandi { background: linear-gradient(180deg, #F1F5F9 0%, #FFFFFF 100%); }
+        .seed-glow { box-shadow: 0 0 50px rgba(148, 163, 184, 0.2); }
+        .fade-in { animation: fadeIn 0.8s ease-out; }
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+    </style>
+</head>
+<body class="bg-morandi h-screen flex flex-col items-center justify-between py-12 font-sans transition-colors duration-700">
+
+    <div class="fixed top-4 flex space-x-2 bg-slate-200/50 p-1 rounded-full text-xs">
+        <button onclick="changeTheme(0)" class="px-3 py-1 rounded-full bg-white shadow-sm">救赎</button>
+        <button onclick="changeTheme(1)" class="px-3 py-1 rounded-full">守护</button>
+        <button onclick="changeTheme(2)" class="px-3 py-1 rounded-full">生命</button>
+        <button onclick="changeTheme(3)" class="px-3 py-1 rounded-full">呼吸</button>
+    </div>
+
+    <div id="text-container" class="text-center px-6 mt-16 fade-in">
+        <h1 id="title" class="text-xl md:text-2xl font-light text-slate-500 tracking-[0.2em] mb-4">生活偶尔会乱序</h1>
+        <p id="subtitle" class="text-2xl md:text-3xl font-normal text-slate-800 tracking-widest leading-relaxed">但在这里，你永远有权重新开始</p>
+    </div>
+
+    <div class="relative flex items-center justify-center">
+        <div class="absolute w-48 h-48 bg-white rounded-full seed-glow animate-pulse"></div>
+        <div class="relative w-10 h-14 bg-slate-300 rounded-full animate-[float_4s_ease-in-out_infinite]">
+            <div class="absolute -top-1 left-2 w-2 h-2 bg-emerald-200 rounded-full blur-[2px]"></div>
+        </div>
+    </div>
+
+    <div class="text-center w-full px-8">
+        <p id="footer-note" class="text-slate-400 font-light tracking-widest mb-10 text-sm italic">
+            “不必为过去的离队感到抱歉。”
+        </p>
+        
+        <button id="main-btn" class="px-10 py-4 font-light tracking-[0.3em] text-slate-600 bg-white border border-slate-100 rounded-full shadow-sm hover:shadow-lg transition-all active:scale-95">
+            接纳我的不完美
+        </button>
+        <p class="mt-6 text-slate-300 text-xs tracking-widest opacity-60 uppercase">YouXu · No Pressure · Just Begin</p>
+    </div>
+
+    <script>
+        const themes = [
+            { title: "生活偶尔会乱序", subtitle: "但在这里，你永远有权重新开始", btn: "接纳我的不完美", note: "“不必为过去的离队感到抱歉。”" },
+            { title: "你只管去生活", subtitle: "那些细碎的努力，我们替你守着", btn: "开启温柔的守护", note: "“无论你离开多久，努力一直都在。”" },
+            { title: "每一朵花", subtitle: "都有属于自己的花期", btn: "种下我的心愿", note: "“我们不赶路，我们只是在路上。”" },
+            { title: "嘘...", subtitle: "听听心底那个小愿望", btn: "让它发芽", note: "“每天5分钟，只属于你和自己。”" }
+        ];
+
+        function changeTheme(index) {
+            const container = document.getElementById('text-container');
+            container.classList.remove('fade-in');
+            void container.offsetWidth; // 触发回流
+            container.classList.add('fade-in');
+
+            document.getElementById('title').innerText = themes[index].title;
+            document.getElementById('subtitle').innerText = themes[index].subtitle;
+            document.getElementById('main-btn').innerText = themes[index].btn;
+            document.getElementById('footer-note').innerText = themes[index].note;
+            
+            // 更新按钮样式反馈
+            document.querySelectorAll('button').forEach((b, i) => {
+                if(i < 4) b.className = i === index ? "px-3 py-1 rounded-full bg-white shadow-sm" : "px-3 py-1 rounded-full";
+            });
+        }
+    </script>
+</body>
+</html>

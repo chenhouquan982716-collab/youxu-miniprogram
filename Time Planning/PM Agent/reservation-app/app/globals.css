@@ -1,0 +1,37 @@
+@import "tailwindcss";
+
+:root {
+  /* Enforce Dark Mode Theme (matching the image) */
+  --background: #050505; /* Almost black */
+  --foreground: #ffffff;
+  
+  /* Red Accent from the image */
+  --primary: #ef4444; /* Red-500 */
+  --primary-hover: #dc2626; /* Red-600 */
+  
+  /* Card / Surface Colors */
+  --card: #121212; /* Dark gray for cards */
+  --card-border: #262626; /* Neutral-800 */
+  
+  /* Text Muted */
+  --muted: #a3a3a3; /* Neutral-400 */
+}
+
+body {
+  background: var(--background);
+  color: var(--foreground);
+  font-family: Arial, Helvetica, sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Custom Utilities for the Red Theme */
+@layer utilities {
+  .bg-primary { background-color: var(--primary); }
+  .bg-primary-hover:hover { background-color: var(--primary-hover); }
+  .text-primary { color: var(--primary); }
+  .border-primary { border-color: var(--primary); }
+  
+  .bg-card { background-color: var(--card); }
+  .border-card { border-color: var(--card-border); }
+  .text-muted { color: var(--muted); }
+}

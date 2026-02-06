@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>有序 YouXu - 种子萌发界面全集</title>
+    <style>
+        :root {
+            --brand-green: #00A36C;      /* 核心森林绿 */
+            --bg-light: #F8F9FA;
+            --white: #FFFFFF;
+            --text-dark: #1A1A1A;
+            --text-muted: #6C757D;
+            --accent-gold: #FFC107;
+            --radius-card: 32px;
+            --radius-btn: 20px;
+            --shadow: 0 10px 30px rgba(0,0,0,0.06);
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: "Inter", "PingFang SC", sans-serif; }
+        body { background-color: #121212; padding: 60px; overflow-x: auto; white-space: nowrap; }
+
+        .board-title { position: sticky; left: 0; margin-bottom: 50px; color: white; }
+        .board-title h1 { font-weight: 800; font-size: 32px; letter-spacing: -1px; }
+
+        .design-canvas { display: inline-flex; gap: 40px; }
+
+        .page-box { display: inline-block; vertical-align: top; white-space: normal; }
+        .page-tag { color: var(--brand-green); font-size: 13px; font-weight: 800; margin-bottom: 20px; text-align: center; text-transform: uppercase; }
+
+        /* 手机框架 */
+        .phone {
+            width: 375px; height: 812px; background: var(--bg-light); border-radius: 54px;
+            position: relative; overflow: hidden; border: 8px solid #2a2a2a;
+            box-shadow: 0 40px 100px rgba(0,0,0,0.8); display: flex; flex-direction: column;
+        }
+
+        /* 统一组件 */
+        .padding { padding: 40px 24px; }
+        .btn { background: var(--brand-green); color: white; border: none; border-radius: var(--radius-btn); padding: 18px; width: 100%; font-size: 16px; font-weight: 700; cursor: pointer; }
+        .input-box { background: #EDF0F2; border: none; border-radius: 16px; width: 100%; padding: 18px; font-size: 16px; color: var(--text-dark); outline: none; margin-top: 10px; font-weight: 600; }
+        
+        /* STEP 01: 登录特有 */
+        .logo-area { flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; }
+        .logo-icon { width: 80px; height: 80px; background: var(--brand-green); border-radius: 24px; margin-bottom: 20px; display: flex; align-items: center; justify-content: center; }
+        .wechat-btn { background: #07C160; margin-bottom: 12px; }
+
+        /* STEP 03: AI 对话特有 */
+        .chat-area { flex: 1; padding: 20px; overflow-y: auto; display: flex; flex-direction: column; gap: 15px; }
+        .bubble { max-width: 80%; padding: 15px; border-radius: 20px; font-size: 14px; line-height: 1.5; }
+        .ai-bubble { background: var(--white); color: var(--text-dark); border-bottom-left-radius: 4px; align-self: flex-start; box-shadow: var(--shadow); }
+        .user-bubble { background: var(--brand-green); color: white; border-bottom-right-radius: 4px; align-self: flex-end; }
+
+        /* STEP 04: 成功特有 */
+        .success-card { background: var(--white); border-radius: var(--radius-card); padding: 40px 30px; text-align: center; box-shadow: var(--shadow); margin-top: 40px; border: 2px solid var(--brand-green); }
+        .seed-img { width: 120px; height: 120px; background: #F0FFF4; border-radius: 50%; margin: 0 auto 30px; display: flex; align-items: center; justify-content: center; font-size: 50px; }
+
+    </style>
+</head>
+<body>
+
+    <div class="board-title">
+        <h1>“有序 YouXu” 种子萌发 · 高保真界面集</h1>
+    </div>
+
+    <div class="design-canvas">
+
+        <div class="page-box">
+            <div class="page-tag">STEP 01. Login</div>
+            <div class="phone">
+                <div class="logo-area">
+                    <div class="logo-icon">
+                        <svg width="40" height="40" viewBox="0 0 24 24" fill="white"><path d="M17,8C8,10 5.9,16.17 3.82,21.34L5.71,22L6.66,19.7C7.14,19.87 7.64,20 8,20C19,20 22,3 22,3C21,5 14,5.25 9,6.25C4,7.25 2,11.5 2,13.5C2,15.5 3.75,17.25 3.75,17.25C7,8 17,8 17,8Z"/></svg>
+                    </div>
+                    <h2 style="font-weight: 800;">有序 YouXu</h2>
+                    <p style="color: var(--text-muted); margin-top: 8px;">让成长自然发生</p>
+                </div>
+                <div class="padding">
+                    <button class="btn wechat-btn">微信一键登录</button>
+                    <button class="btn" style="background: transparent; color: var(--text-muted); font-size: 14px;">手机号登录/注册</button>
+                    <p style="font-size: 11px; color: var(--text-muted); text-align: center; margin-top: 20px;">登录即代表同意《用户协议》与《隐私政策》</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="page-box">
+            <div class="page-tag">STEP 02. Vision Setting</div>
+            <div class="phone">
+                <div class="padding" style="padding-top: 80px;">
+                    <span style="color: var(--brand-green); font-weight: 800; font-size: 12px; letter-spacing: 2px;">第一步：播种</span>
+                    <h2 style="font-size: 32px; font-weight: 800; margin-top: 15px; line-height: 1.2;">你想在这一年，<br/>长成什么样？</h2>
+                    <div style="margin-top: 60px;">
+                        <label style="font-size: 13px; font-weight: 800; color: var(--text-muted);">年度核心愿景</label>
+                        <input class="input-box" type="text" placeholder="例如：成为自由潜水员">
+                        <p style="font-size: 12px; color: var(--text-muted); margin-top: 15px; line-height: 1.6;">
+                            “愿景是成长的灯塔。不需要太具体，只要是你真正渴望的方向。”
+                        </p>
+                    </div>
+                </div>
+                <div style="flex: 1;"></div>
+                <div class="padding"><button class="btn">下一步</button></div>
+            </div>
+        </div>
+
+        <div class="page-box">
+            <div class="page-tag">STEP 03. AI Dialogue</div>
+            <div class="phone">
+                <div class="padding" style="padding-bottom: 0; background: var(--white);">
+                    <div style="display: flex; align-items: center; gap: 12px;">
+                        <div style="width: 32px; height: 32px; background: var(--brand-green); border-radius: 50%;"></div>
+                        <h4 style="font-weight: 800;">AI 引导员</h4>
+                    </div>
+                </div>
+                <div class="chat-area">
+                    <div class="bubble ai-bubble">
+                        听起来很棒！“自由潜水员”是一个充满挑战的方向。为了让这个愿景落地，你觉得这 360 天里，最核心的改变是什么？
+                    </div>
+                    <div class="bubble user-bubble">
+                        我想先从心肺耐力和闭气技巧开始练习。
+                    </div>
+                    <div class="bubble ai-bubble">
+                        明白了。那我们把压力拆解。你愿意每 10 天为一个周期，进行循序渐进的练习吗？
+                    </div>
+                </div>
+                <div class="padding" style="background: var(--white); border-top: 1px solid #EEE;">
+                    <div style="display: flex; gap: 10px;">
+                        <button class="btn" style="flex: 1;">是的，我愿意</button>
+                        <button class="btn" style="flex: 1; background: #EEE; color: var(--text-dark);">再想想</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="page-box">
+            <div class="page-tag">STEP 04. Success</div>
+            <div class="phone">
+                <div class="padding">
+                    <div class="success-card">
+                        <div class="seed-img">🌱</div>
+                        <h2 style="font-weight: 800; margin-bottom: 10px;">愿景已播种</h2>
+                        <p style="font-size: 14px; color: var(--text-muted); line-height: 1.6;">
+                            Alex，你的年度愿景<br/><strong>“成为自由潜水员”</strong><br/>已正式进入 360 天倒计时。
+                        </p>
+                        <div style="margin-top: 30px; padding: 15px; background: #F8F9FA; border-radius: 16px; text-align: left;">
+                            <p style="font-size: 11px; color: var(--brand-green); font-weight: 800;">初始基因：韧性</p>
+                            <p style="font-size: 11px; color: var(--text-muted); margin-top: 4px;">你的成长树将以此作为核心颜色。</p>
+                        </div>
+                    </div>
+                </div>
+                <div style="flex: 1;"></div>
+                <div class="padding"><button class="btn">进入第一个 10 天周期</button></div>
+            </div>
+        </div>
+
+    </div>
+
+</body>
+</html>

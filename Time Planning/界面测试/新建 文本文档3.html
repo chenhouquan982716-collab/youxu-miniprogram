@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>有序 YouXu - 完整设计看板 (含计划填写)</title>
+    <style>
+        :root {
+            --bg-gradient: linear-gradient(135deg, #F0F2EE 0%, #E6E9E1 100%);
+            --primary-sage: #8BA88E;
+            --text-deep: #3D443E;
+            --text-light: #8E968F;
+            --glass-white: rgba(255, 255, 255, 0.6);
+            --shadow-soft: 0 15px 35px rgba(0, 0, 0, 0.05);
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: "PingFang SC", sans-serif; }
+        body { background-color: #121212; padding: 40px; overflow-x: auto; white-space: nowrap; }
+        .design-canvas { display: inline-flex; gap: 40px; }
+        .artboard { display: inline-block; vertical-align: top; white-space: normal; text-align: center; }
+        .artboard-title { color: #888; margin-bottom: 20px; font-size: 14px; letter-spacing: 1px; }
+        
+        .phone-frame {
+            width: 375px; height: 812px; background: var(--bg-gradient);
+            border-radius: 50px; position: relative; overflow: hidden;
+            border: 8px solid #2a2a2a; text-align: left; display: flex; flex-direction: column;
+        }
+
+        .glass-card {
+            background: var(--glass-white); backdrop-filter: blur(15px);
+            border-radius: 30px; border: 1px solid rgba(255,255,255,0.4);
+        }
+
+        /* 填写页特有样式 */
+        .input-group { margin-bottom: 30px; }
+        .input-label { font-size: 12px; color: var(--primary-sage); font-weight: 600; margin-bottom: 10px; display: block; }
+        .soft-input {
+            width: 100%; background: transparent; border: none;
+            border-bottom: 2px solid rgba(139, 168, 142, 0.2);
+            padding: 10px 0; font-size: 18px; color: var(--text-deep);
+            outline: none; transition: border-color 0.3s;
+        }
+        .soft-input:focus { border-bottom-color: var(--primary-sage); }
+        .step-indicator { display: flex; gap: 8px; margin-bottom: 20px; }
+        .step-dot { width: 30px; height: 4px; background: rgba(0,0,0,0.05); border-radius: 2px; }
+        .step-dot.active { background: var(--primary-sage); }
+
+        .btn-primary {
+            background: var(--primary-sage); color: white; border: none;
+            border-radius: 18px; padding: 15px; font-size: 16px; width: 100%; cursor: pointer;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="design-canvas">
+
+        <div class="artboard">
+            <div class="artboard-title">00 Plan Editor (填写页)</div>
+            <div class="phone-frame" style="padding: 60px 30px;">
+                <div class="step-indicator">
+                    <div class="step-dot active"></div><div class="step-dot active"></div><div class="step-dot"></div>
+                </div>
+                <h2 style="font-weight: 300; margin-bottom: 40px;">设定你的生长方向</h2>
+                
+                <div class="input-group">
+                    <span class="input-label">宏观愿景 (360天)</span>
+                    <input class="soft-input" type="text" placeholder="这一年，我想成为...">
+                    <p style="font-size: 11px; color: var(--text-light); mt: 5px;">它将化作这棵树的主干</p>
+                </div>
+
+                <div class="input-group">
+                    <span class="input-label">当前焦点 (10天周期)</span>
+                    <input class="soft-input" type="text" placeholder="这十天，我的重心是...">
+                </div>
+
+                <div class="input-group">
+                    <span class="input-label">今日微任务 (每日)</span>
+                    <div class="glass-card" style="padding: 15px; margin-top: 10px;">
+                        <input class="soft-input" style="font-size: 14px;" type="text" placeholder="1. 任务一">
+                        <input class="soft-input" style="font-size: 14px;" type="text" placeholder="2. 任务二 (选填)">
+                    </div>
+                </div>
+
+                <button class="btn-primary" style="margin-top: 20px;">开启这段旅程</button>
+            </div>
+        </div>
+
+        <div class="artboard">
+            <div class="artboard-title">02 Execution Center</div>
+            <div class="phone-frame" style="padding: 60px 25px;">
+                <p style="font-size: 12px; color: var(--text-light);">当前年愿景：自由潜水员之路</p>
+                <h2 style="font-weight: 300; margin-top: 10px;">今天，<br/>也是有序的一天。</h2>
+                <div style="flex: 1; display: flex; align-items: center; justify-content: center;">
+                    <svg viewBox="0 0 200 200" width="180">
+                        <path d="M100,180 Q100,140 105,100 T110,30" fill="none" stroke="#8BA88E" stroke-width="2" />
+                    </svg>
+                </div>
+                <div class="glass-card" style="padding: 25px;">
+                    <span style="font-size: 10px; color: var(--primary-sage);">今日微任务</span>
+                    <h3 style="margin: 5px 0;">练习闭气 2 分钟</h3>
+                    <button class="btn-primary">完成</button>
+                </div>
+            </div>
+        </div>
+
+        </div>
+
+</body>
+</html>

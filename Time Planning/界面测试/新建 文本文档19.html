@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>有序 YouXu - 允许重来的生命力</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@200;300;400&display=swap');
+        
+        body {
+            font-family: 'Noto Serif SC', serif;
+            background-color: #f4f7f9;
+            color: #4a5568;
+            overflow: hidden;
+            transition: background 1.5s ease;
+        }
+
+        .page {
+            display: none;
+            height: 100vh;
+            flex-direction: column;
+            align-items: center;
+            justify-content: space-between;
+            padding: 5rem 2rem;
+            animation: fadeIn 1.2s ease-out forwards;
+        }
+
+        .page.active { display: flex; }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* 呼吸的核心视觉 */
+        .seed-container {
+            position: relative;
+            width: 200px;
+            height: 200px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .seed {
+            width: 40px;
+            height: 60px;
+            background: #8fa0b3;
+            border-radius: 20px;
+            position: relative;
+            z-index: 10;
+            box-shadow: inset -2px -2px 6px rgba(0,0,0,0.1);
+        }
+
+        .seed::after {
+            content: '';
+            position: absolute;
+            top: -6px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 8px;
+            height: 8px;
+            background: #a7f3d0;
+            border-radius: 50%;
+            filter: blur(2px);
+            animation: glow 3s infinite ease-in-out;
+        }
+
+        @keyframes glow {
+            0%, 100% { opacity: 0.4; transform: translateX(-50%) scale(1); }
+            50% { opacity: 1; transform: translateX(-50%) scale(1.4); }
+        }
+
+        .aura-ring {
+            position: absolute;
+            border: 1px solid rgba(255,255,255,0.5);
+            border-radius: 50%;
+            animation: ripple 6s infinite linear;
+        }
+
+        @keyframes ripple {
+            0% { width: 0; height: 0; opacity: 0.5; }
+            100% { width: 300px; height: 300px; opacity: 0; }
+        }
+
+        .btn-zen {
+            background: rgba(255, 255, 255, 0.8);
+            backdrop-filter: blur(8px);
+            border: 1px solid rgba(255, 255, 255, 0.4);
+            letter-spacing: 0.4em;
+            transition: all 0.4s;
+        }
+
+        .input-zen {
+            background: transparent;
+            border-bottom: 1px solid #cbd5e1;
+            text-align: center;
+            outline: none;
+            letter-spacing: 0.2em;
+        }
+    </style>
+</head>
+<body>
+
+    <section id="page1" class="page active">
+        <div class="text-center space-y-4">
+            <h1 class="text-3xl font-light tracking-[0.3em] text-slate-400">无论离开多久</h1>
+            <h2 class="text-3xl font-light tracking-[0.3em] text-slate-700">努力一直都在</h2>
+        </div>
+        
+        <div class="seed-container">
+            <div class="aura-ring"></div>
+            <div class="seed"></div>
+        </div>
+
+        <div class="text-center">
+            <p class="text-slate-400 font-light tracking-widest mb-10 text-sm italic">
+                你只管去生活 那些微芒的努力我们替你守着
+            </p>
+            <button onclick="nav(2)" class="btn-zen px-12 py-4 rounded-full text-slate-600 shadow-sm hover:shadow-md">
+                让它悄悄发芽
+            </button>
+            <p class="mt-8 text-[10px] text-slate-300 tracking-widest uppercase">无需注册 · 无压力 · 只有陪伴</p>
+        </div>
+    </section>
+
+    <section id="page2" class="page">
+        <div class="text-center px-6">
+            <p class="text-xl font-light leading-relaxed mb-12">在这个 360 天的园子里<br>你想留下什么样的努力？</p>
+            <input type="text" placeholder="比如：每天读几页书" class="input-zen w-full py-4 text-lg">
+        </div>
+        
+        <div class="flex flex-col items-center">
+            <button onclick="nav(3)" class="btn-zen px-12 py-4 rounded-full text-slate-600">
+                交给时间去守护
+            </button>
+            <p class="mt-6 text-xs text-slate-400">别担心，我们可以随时重新开始</p>
+        </div>
+    </section>
+
+    <section id="page3" class="page">
+        <div class="text-center">
+            <p class="text-sm tracking-widest text-slate-400 mb-2">第 1 周期 · 守护中</p>
+            <h3 class="text-2xl font-light">今日微芒</h3>
+        </div>
+
+        <div class="flex flex-col items-center space-y-8">
+            <div class="w-32 h-32 rounded-full border-2 border-emerald-100 flex items-center justify-center">
+                <div class="w-20 h-20 bg-emerald-50 rounded-full flex items-center justify-center animate-pulse">
+                    <span class="text-emerald-600">点亮</span>
+                </div>
+            </div>
+            <p class="text-slate-500 font-light">轻轻点按，记录今日的温度</p>
+        </div>
+
+        <div class="text-center">
+            <button onclick="simulateBreak()" class="text-slate-300 text-xs border-b border-slate-200">模拟生活意外中断...</button>
+        </div>
+    </section>
+
+    <section id="page4" class="page">
+        <div class="text-center space-y-6 px-6">
+            <h1 class="text-3xl font-light text-slate-700">好久不见</h1>
+            <p class="text-lg font-light text-slate-500 leading-relaxed">
+                生活辛苦了 休息够了吗？<br>
+                过往的每一滴汗水 我们都存好了
+            </p>
+        </div>
+
+        <div class="seed-container">
+            <div class="seed opacity-50"></div>
+        </div>
+
+        <div class="text-center">
+            <button onclick="nav(3)" class="btn-zen px-12 py-4 rounded-full text-slate-600">
+                既往不咎 重新开始
+            </button>
+            <p class="mt-8 text-xs text-slate-400">没有断卡，没有惩罚，只有欢迎回家</p>
+        </div>
+    </section>
+
+    <script>
+        function nav(pageNum) {
+            // 隐藏所有页面
+            document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+            // 显示指定页面
+            document.getElementById('page' + pageNum).classList.add('active');
+            
+            // 针对不同页面的背景色彩微调
+            const bgColors = ['#f4f7f9', '#fefaf6', '#f4faf6', '#f9f9f9'];
+            document.body.style.backgroundColor = bgColors[pageNum - 1];
+        }
+
+        function simulateBreak() {
+            if(confirm("想象一下：如果你忙碌了几天没打开应用，心情有些内疚...")) {
+                nav(4);
+            }
+        }
+    </script>
+</body>
+</html>

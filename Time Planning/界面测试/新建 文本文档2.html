@@ -1,0 +1,283 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>有序 YouXu - 全页面设计看板</title>
+    <style>
+        :root {
+            --bg-gradient: linear-gradient(135deg, #F0F2EE 0%, #E6E9E1 100%);
+            --primary-sage: #8BA88E;
+            --muted-sage: rgba(139, 168, 142, 0.15);
+            --text-deep: #3D443E;
+            --text-light: #8E968F;
+            --accent-sprout: #D4AF37;
+            --glass-white: rgba(255, 255, 255, 0.6);
+            --shadow-soft: 0 15px 35px rgba(0, 0, 0, 0.05);
+            --radius: 40px;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: "PingFang SC", sans-serif; }
+
+        body {
+            background-color: #121212;
+            color: var(--text-deep);
+            padding: 40px;
+            overflow-x: auto;
+            white-space: nowrap;
+        }
+
+        /* 看板标题 */
+        .board-header {
+            margin-bottom: 40px;
+            position: sticky;
+            left: 0;
+            color: #fff;
+        }
+        .board-header h1 { font-weight: 300; font-size: 32px; letter-spacing: 2px; }
+        .board-header p { opacity: 0.5; font-size: 14px; margin-top: 8px; }
+
+        /* 画布布局 */
+        .design-canvas {
+            display: inline-flex;
+            gap: 60px;
+            padding-bottom: 50px;
+        }
+
+        /* 手机外壳样式 */
+        .artboard {
+            display: inline-block;
+            vertical-align: top;
+            white-space: normal;
+            text-align: center;
+        }
+        .artboard-title {
+            color: #888;
+            margin-bottom: 20px;
+            font-size: 14px;
+            font-weight: 500;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+        .phone-frame {
+            width: 375px;
+            height: 812px;
+            background: var(--bg-gradient);
+            border-radius: 50px;
+            position: relative;
+            overflow: hidden;
+            box-shadow: 0 30px 60px rgba(0,0,0,0.5);
+            border: 8px solid #2a2a2a;
+            text-align: left;
+            display: flex;
+            flex-direction: column;
+        }
+
+        /* 公用组件 */
+        .glass-card {
+            background: var(--glass-white);
+            backdrop-filter: blur(15px);
+            -webkit-backdrop-filter: blur(15px);
+            border-radius: 30px;
+            border: 1px solid rgba(255,255,255,0.4);
+            box-shadow: var(--shadow-soft);
+        }
+        .btn-primary {
+            background: var(--primary-sage);
+            color: white;
+            border: none;
+            border-radius: 18px;
+            padding: 15px;
+            font-size: 16px;
+            font-weight: 500;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        /* --- 页面 1: 启动/登录 --- */
+        .page-onboarding { justify-content: center; align-items: center; padding: 40px; }
+        .logo-circle {
+            width: 100px; height: 100px;
+            background: white; border-radius: 50%;
+            display: flex; align-items: center; justify-content: center;
+            box-shadow: var(--shadow-soft); margin-bottom: 30px;
+        }
+        .logo-leaf { width: 40px; height: 40px; fill: var(--primary-sage); }
+
+        /* --- 页面 2: 执行中心 (首页) --- */
+        .page-home .header { padding: 60px 30px 20px; }
+        .cycle-progress {
+            margin: 20px 30px; height: 4px; background: rgba(0,0,0,0.05);
+            border-radius: 2px; display: flex; gap: 4px;
+        }
+        .seg { flex: 1; background: var(--muted-sage); border-radius: 2px; }
+        .seg.active { background: var(--primary-sage); }
+        .tree-box { height: 350px; position: relative; display: flex; justify-content: center; }
+
+        /* --- 页面 3: 重启决策 (核心) --- */
+        .page-restart { padding: 60px 25px 30px; }
+        .inner-msg { text-align: center; margin-bottom: 30px; }
+        .restart-options { display: flex; flex-direction: column; gap: 15px; }
+        .opt-card { padding: 25px; cursor: pointer; }
+        .opt-card h4 { margin-bottom: 8px; color: var(--text-deep); }
+        .opt-card p { font-size: 13px; color: var(--text-light); }
+        .toggle-box {
+            display: flex; justify-content: space-between; align-items: center;
+            margin-top: 25px; padding: 20px; border-radius: 20px; background: rgba(255,255,255,0.3);
+        }
+
+        /* --- 页面 4: 成长档案 --- */
+        .page-archive { padding: 60px 25px; }
+        .archive-tree-full { height: 400px; background: rgba(255,255,255,0.2); border-radius: 30px; margin-bottom: 20px; }
+        .stat-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 15px; }
+        .stat-item { padding: 15px; text-align: center; }
+        .stat-num { font-size: 24px; color: var(--primary-sage); font-weight: 600; }
+
+        /* --- 页面 5: 设置 --- */
+        .page-settings { padding: 60px 25px; }
+        .setting-row {
+            display: flex; justify-content: space-between; padding: 20px 0;
+            border-bottom: 1px solid rgba(0,0,0,0.05);
+        }
+
+        /* SVG 动画 */
+        @keyframes sprout-glow { 0%,100%{opacity:0.6} 50%{opacity:1} }
+        .sprout { fill: var(--accent-sprout); animation: sprout-glow 2s infinite; }
+
+    </style>
+</head>
+<body>
+
+    <div class="board-header">
+        <h1>“有序 YouXu” 全链路视觉看板</h1>
+        <p>基于莫兰迪风格 V2.0 · 治愈系交互语言 · 5个核心业务场景预览</p>
+    </div>
+
+    <div class="design-canvas">
+
+        <div class="artboard">
+            <div class="artboard-title">01 Onboarding</div>
+            <div class="phone-frame page-onboarding">
+                <div class="logo-circle">
+                    <svg class="logo-leaf" viewBox="0 0 24 24"><path d="M17,8C8,10 5.9,16.17 3.82,21.34L5.71,22L6.66,19.7C7.14,19.87 7.64,20 8,20C19,20 22,3 22,3C21,5 14,5.25 9,6.25C4,7.25 2,11.5 2,13.5C2,15.5 3.75,17.25 3.75,17.25C7,8 17,8 17,8Z"/></svg>
+                </div>
+                <h2 style="font-weight: 300; margin-bottom: 10px;">有序</h2>
+                <p style="color: var(--text-light); text-align: center; font-size: 14px; margin-bottom: 40px; line-height: 1.6;">顺应人性的生长，<br/>接受每一个微小的暂停。</p>
+                <button class="btn-primary" style="width: 200px;">步入宁静</button>
+            </div>
+        </div>
+
+        <div class="artboard">
+            <div class="artboard-title">02 Execution Center</div>
+            <div class="phone-frame page-home">
+                <div class="header">
+                    <p class="date">MONDAY, JAN 19</p>
+                    <h2 class="greeting" style="font-weight: 300;">今天，<br/>也是有序的一天。</h2>
+                </div>
+                <div class="cycle-progress">
+                    <div class="seg active"></div><div class="seg active"></div><div class="seg active"></div>
+                    <div class="seg active" style="box-shadow: 0 0 10px var(--primary-sage);"></div>
+                    <div class="seg"></div><div class="seg"></div><div class="seg"></div><div class="seg"></div><div class="seg"></div><div class="seg"></div>
+                </div>
+                <div class="tree-box">
+                    <svg viewBox="0 0 200 200" width="250">
+                        <path d="M100,180 Q100,140 105,100 T110,30" fill="none" stroke="#8BA88E" stroke-width="2" opacity="0.4"/>
+                        <circle class="sprout" cx="102" cy="135" r="4" />
+                        <text x="115" y="140" font-size="9" fill="#D4AF37">重启新芽 · Day 32</text>
+                        <circle fill="#8BA88E" cx="110" cy="30" r="3" />
+                    </svg>
+                </div>
+                <div style="padding: 0 25px; position: absolute; bottom: 40px; width: 100%;">
+                    <div class="glass-card" style="padding: 25px;">
+                        <span style="font-size: 10px; color: var(--primary-sage); letter-spacing: 2px;">TODAY</span>
+                        <h3 style="margin: 10px 0;">静心阅读 10 分钟</h3>
+                        <button class="btn-primary" style="width: 100%; margin-top: 15px;">标记今日成长</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="artboard">
+            <div class="artboard-title">03 Restart Decision</div>
+            <div class="phone-frame page-restart">
+                <div class="inner-msg">
+                    <h2 style="font-weight: 300; margin-bottom: 10px;">整理心情，重新出发</h2>
+                    <p style="font-size: 14px; color: var(--text-light);">过去 45 天，你已经浇灌了 42 次，<br/>停下来休息也是成长的一部分。</p>
+                </div>
+                <div class="restart-options">
+                    <div class="glass-card opt-card" style="border-left: 4px solid var(--primary-sage);">
+                        <h4>局部重启 (推荐)</h4>
+                        <p>保留周期进度，仅调整当前任务节奏，缓解压力。</p>
+                    </div>
+                    <div class="glass-card opt-card">
+                        <h4>全局轻重启</h4>
+                        <p>清空当前 10 天周期，从 Day 1 开始，树干将生出新芽。</p>
+                    </div>
+                </div>
+                <div class="toggle-box">
+                    <div>
+                        <h5 style="font-weight: 500;">任务量自动减半</h5>
+                        <p style="font-size: 11px; color: var(--text-light);">为期 3 天，给意志力一个缓冲</p>
+                    </div>
+                    <div style="width: 40px; height: 20px; background: var(--primary-sage); border-radius: 10px; position: relative;">
+                        <div style="width: 16px; height: 16px; background: white; border-radius: 50%; position: absolute; right: 2px; top: 2px;"></div>
+                    </div>
+                </div>
+                <button class="btn-primary" style="width: 100%; margin-top: 40px;">确认重启</button>
+            </div>
+        </div>
+
+        <div class="artboard">
+            <div class="artboard-title">04 Growth Archive</div>
+            <div class="phone-frame page-archive">
+                <h3 style="font-weight: 300; margin-bottom: 25px;">360天成长轨迹</h3>
+                <div class="archive-tree-full">
+                    <div style="height: 100%; display: flex; align-items: center; justify-content: center; color: var(--text-light); font-size: 12px;">[ 360天全景艺术树视图 ]</div>
+                </div>
+                <div class="stat-grid">
+                    <div class="glass-card stat-item">
+                        <div class="stat-num">12</div>
+                        <div style="font-size: 11px; color: var(--text-light);">累积新芽</div>
+                    </div>
+                    <div class="glass-card stat-item">
+                        <div class="stat-num">88%</div>
+                        <div style="font-size: 11px; color: var(--text-light);">完成率</div>
+                    </div>
+                </div>
+                <div class="glass-card" style="margin-top: 20px; padding: 20px;">
+                    <h5 style="margin-bottom: 10px;">成就勋章</h5>
+                    <div style="display: flex; gap: 10px;">
+                        <div style="width: 40px; height: 40px; background: var(--muted-sage); border-radius: 50%;"></div>
+                        <div style="width: 40px; height: 40px; background: var(--muted-sage); border-radius: 50%;"></div>
+                        <div style="width: 40px; height: 40px; background: var(--muted-sage); border-radius: 50%;"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="artboard">
+            <div class="artboard-title">05 Settings</div>
+            <div class="phone-frame page-settings">
+                <h3 style="font-weight: 300; margin-bottom: 30px;">设置</h3>
+                <div class="glass-card" style="padding: 0 20px;">
+                    <div class="setting-row">
+                        <span>每日提醒时间</span>
+                        <span style="color: var(--primary-sage);">20:30</span>
+                    </div>
+                    <div class="setting-row">
+                        <span>10天周期模式</span>
+                        <span style="color: var(--primary-sage);">开启</span>
+                    </div>
+                    <div class="setting-row" style="border: none;">
+                        <span>莫兰迪主题色</span>
+                        <div style="width: 16px; height: 16px; background: var(--primary-sage); border-radius: 4px;"></div>
+                    </div>
+                </div>
+                <p style="text-align: center; font-size: 12px; color: var(--text-light); margin-top: 40px;">有序 YouXu v1.0.0<br/>让成长不再有压力</p>
+            </div>
+        </div>
+
+    </div>
+
+</body>
+</html>

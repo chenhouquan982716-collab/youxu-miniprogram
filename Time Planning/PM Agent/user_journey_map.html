@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>“有序”用户旅行地图 (User Journey Map)</title>
+    <script src="https://cdn.jsdelivr.net/npm/mermaid/dist/mermaid.min.js"></script>
+    <style>
+        body {
+            font-family: 'PingFang SC', 'Microsoft YaHei', sans-serif;
+            background-color: #f5f7fa;
+            color: #333;
+            padding: 20px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+        h1 {
+            color: #2c3e50;
+            margin-bottom: 10px;
+        }
+        .description {
+            max-width: 800px;
+            text-align: center;
+            margin-bottom: 30px;
+            color: #666;
+            line-height: 1.6;
+        }
+        .diagram-container {
+            background: white;
+            padding: 20px;
+            border-radius: 10px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+            width: 100%;
+            max-width: 1200px;
+            overflow-x: auto;
+        }
+        .legend {
+            margin-top: 20px;
+            display: flex;
+            gap: 20px;
+            font-size: 14px;
+        }
+        .legend-item {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        .dot {
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+        }
+    </style>
+</head>
+<body>
+
+    <h1>“有序”用户旅行地图</h1>
+    <div class="description">
+        <p><strong>结构说明：</strong> 这是一个典型的<strong>“总-分”结构（Hub & Spoke）</strong>。</p>
+        <p><strong>“首页（守护空间）”</strong>是绝对的心脏（Total）。三条逻辑线不是完全平行的，而是从首页生长出来，最终又回流滋养首页的分支（Branch）。</p>
+    </div>
+
+    <div class="diagram-container">
+        <div class="mermaid">
+            graph LR
+            %% 样式定义
+            classDef core fill:#4A90E2,stroke:#333,stroke-width:0px,color:white
+            classDef start fill:#81C784,stroke:#333,stroke-width:0px,color:white
+            classDef daily fill:#FFD54F,stroke:#333,stroke-width:0px,color:#333
+            classDef reset fill:#E57373,stroke:#333,stroke-width:0px,color:white
+            classDef review fill:#BA68C8,stroke:#333,stroke-width:0px,color:white
+
+            %% 1. 入口
+            Start(用户初见):::start --> Guide(情感引导)
+            Guide --> Setup(设定目标)
+            Setup -->|生成种子| Home
+
+            %% 2. 核心枢纽
+            Home((首页<br/>生命之树)):::core
+
+            %% 3. 分支 A：日常执行（金色的养分）
+            Home -->|1.今日任务| Action[微行动]:::daily
+            Action -->|2.一键浇灌| Feed[获得反馈]:::daily
+            Feed -->|3.树木生长| Home
+
+            %% 4. 分支 B：中断救赎（红色的修护）
+            Home -.->|中断回归| Comfort[情感抚慰]:::reset
+            Comfort --> Choice{重启决策}:::reset
+            Choice -->|局部重启| Delay[顺延任务]:::reset
+            Choice -->|全局重启| Reborn[迷你计划]:::reset
+            Delay --> Home
+            Reborn --> Home
+
+            %% 5. 分支 C：成就复盘（紫色的果实）
+            Home -->|查看足迹| History[成长年轮]:::review
+            History --> Summary[周期小结]:::review
+            Summary --> Medal[收获果实]:::review
+            Medal --> Home
+        </div>
+    </div>
+
+    <div class="legend">
+        <div class="legend-item"><div class="dot" style="background:#4A90E2"></div>核心枢纽</div>
+        <div class="legend-item"><div class="dot" style="background:#FFD54F"></div>日常执行</div>
+        <div class="legend-item"><div class="dot" style="background:#E57373"></div>中断救赎</div>
+        <div class="legend-item"><div class="dot" style="background:#BA68C8"></div>成就复盘</div>
+    </div>
+
+    <script>
+        mermaid.initialize({ startOnLoad: true, theme: 'neutral' });
+    </script>
+</body>
+</html>

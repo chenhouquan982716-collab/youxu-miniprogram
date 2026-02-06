@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>有序 YouXu - 视觉样板原型</title>
+    <style>
+        :root {
+            --bg-color: #F5F5F0;        /* 暖白背景 */
+            --primary-green: #A3B5A5;   /* 莫兰迪绿 */
+            --soft-gray: #E0E0D8;       /* 浅灰 */
+            --text-main: #4A4A4A;       /* 柔和黑 */
+            --accent-gold: #D4AF37;     /* 重启新芽金 */
+            --card-white: #FFFFFF;
+            --radius-lg: 32px;
+            --radius-sm: 12px;
+            --shadow: 0 10px 30px rgba(163, 181, 165, 0.15);
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; }
+
+        body {
+            background-color: #222; /* 模拟暗色环境预览 */
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+        }
+
+        /* 模拟手机容器 */
+        .phone-container {
+            width: 375px;
+            height: 750px;
+            background-color: var(--bg-color);
+            border-radius: 40px;
+            position: relative;
+            overflow: hidden;
+            box-shadow: 0 0 50px rgba(0,0,0,0.5);
+            display: flex;
+            flex-direction: column;
+            padding: 24px;
+        }
+
+        /* 顶部状态：10天周期 */
+        .header {
+            margin-top: 40px;
+            text-align: center;
+        }
+
+        .cycle-title {
+            font-size: 14px;
+            color: var(--text-main);
+            opacity: 0.7;
+            margin-bottom: 12px;
+        }
+
+        .cycle-progress {
+            display: flex;
+            justify-content: space-between;
+            gap: 6px;
+        }
+
+        .dot {
+            flex: 1;
+            height: 6px;
+            background-color: var(--soft-gray);
+            border-radius: 3px;
+        }
+
+        .dot.active {
+            background-color: var(--primary-green);
+        }
+
+        .dot.current {
+            background-color: var(--primary-green);
+            animation: breathe 2s infinite ease-in-out;
+        }
+
+        @keyframes breathe {
+            0%, 100% { opacity: 0.4; transform: scaleY(1); }
+            50% { opacity: 1; transform: scaleY(1.5); }
+        }
+
+        /* 核心展示区：成长树 */
+        .growth-canvas {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            position: relative;
+        }
+
+        .tree-container {
+            width: 100%;
+            height: 300px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        /* 树干路径样式 */
+        .tree-trunk {
+            fill: none;
+            stroke: var(--primary-green);
+            stroke-width: 3;
+            stroke-linecap: round;
+            opacity: 0.8;
+        }
+
+        /* 重启新芽样式 */
+        .restart-sprout {
+            fill: var(--accent-gold);
+            filter: drop-shadow(0 0 5px rgba(212, 175, 55, 0.6));
+            cursor: pointer;
+            transition: transform 0.3s;
+        }
+
+        .restart-sprout:hover {
+            transform: scale(1.5);
+        }
+
+        .sprout-label {
+            font-size: 10px;
+            fill: var(--accent-gold);
+            font-weight: bold;
+        }
+
+        /* 任务卡片区 */
+        .task-area {
+            margin-bottom: 20px;
+        }
+
+        .task-card {
+            background: var(--card-white);
+            border-radius: var(--radius-lg);
+            padding: 24px;
+            box-shadow: var(--shadow);
+            position: relative;
+            border-bottom: 4px solid #EAEAEA;
+        }
+
+        .task-tag {
+            font-size: 12px;
+            color: var(--primary-green);
+            background: rgba(163, 181, 165, 0.1);
+            padding: 4px 12px;
+            border-radius: 20px;
+            display: inline-block;
+            margin-bottom: 12px;
+        }
+
+        .task-title {
+            font-size: 20px;
+            font-weight: 600;
+            color: var(--text-main);
+            margin-bottom: 8px;
+        }
+
+        .task-desc {
+            font-size: 14px;
+            color: #999;
+            line-height: 1.5;
+        }
+
+        /* 提示引导 */
+        .hint-text {
+            text-align: center;
+            font-size: 12px;
+            color: #AAA;
+            margin-top: 15px;
+        }
+    </style>
+</head>
+<body>
+
+<div class="phone-container">
+    <div class="header">
+        <div class="cycle-title">第 4 个十天周期 · 宜：缓慢生长</div>
+        <div class="cycle-progress">
+            <div class="dot active"></div>
+            <div class="dot active"></div>
+            <div class="dot active"></div>
+            <div class="dot current"></div> <div class="dot"></div>
+            <div class="dot"></div>
+            <div class="dot"></div>
+            <div class="dot"></div>
+            <div class="dot"></div>
+            <div class="dot"></div>
+        </div>
+    </div>
+
+    <div class="growth-canvas">
+        <div class="tree-container">
+            <svg width="240" height="320" viewBox="0 0 200 260">
+                <path class="tree-trunk" d="M100,240 C100,200 90,180 90,140 C90,100 110,80 110,40" />
+                <path class="tree-trunk" d="M92,160 C70,140 60,120 50,110" opacity="0.5" />
+                <path class="tree-trunk" d="M105,100 C130,80 140,70 150,60" opacity="0.5" />
+                
+                <g class="sprout-group">
+                    <circle class="restart-sprout" cx="92" cy="160" r="5" />
+                    <text x="55" y="175" class="sprout-label">重启新芽 · Day 32</text>
+                    <line x1="92" y1="160" x2="80" y2="170" stroke="#D4AF37" stroke-width="0.5" />
+                </g>
+
+                <circle fill="#A3B5A5" cx="110" cy="40" r="3" />
+                <circle fill="#A3B5A5" cx="50" cy="110" r="3" />
+                <circle fill="#A3B5A5" cx="150" cy="60" r="3" />
+            </svg>
+        </div>
+        <div class="cycle-title" style="margin-top: -20px;">360天成长轨迹</div>
+    </div>
+
+    <div class="task-area">
+        <div class="task-card">
+            <div class="task-tag">今日核心</div>
+            <div class="task-title">深呼吸并阅读 10 分钟</div>
+            <div class="task-desc">不需要读完一章，只要翻开书页，就是胜利。</div>
+        </div>
+        <div class="hint-text">轻轻上滑，查看更多微任务</div>
+    </div>
+</div>
+
+</body>
+</html>

@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>“有序 YouXu” 用户旅行地图 - 视觉预览</title>
+    <style>
+        :root {
+            --brand-green: #00A36C;
+            --bg-dark: #121212;
+            --card-bg: #FFFFFF;
+            --text-dark: #1A1A1A;
+            --text-muted: #6C757D;
+            --accent-gold: #FFC107;
+            --line-color: rgba(0, 163, 108, 0.2);
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: "Inter", "PingFang SC", sans-serif; }
+
+        body {
+            background-color: var(--bg-dark);
+            color: white;
+            padding: 80px 40px;
+            overflow-x: auto;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        .header {
+            text-align: center;
+            margin-bottom: 60px;
+            position: sticky;
+            left: 0;
+        }
+        .header h1 { font-size: 32px; font-weight: 800; letter-spacing: -1px; }
+        .header p { color: var(--text-muted); margin-top: 10px; font-size: 14px; }
+
+        /* 地图容器 */
+        .map-container {
+            display: flex;
+            align-items: flex-start;
+            gap: 0; /* 使用 SVG 连线，不需要物理间隔 */
+            position: relative;
+            padding: 40px 0;
+        }
+
+        /* 阶段节点样式 */
+        .node {
+            width: 280px;
+            background: var(--card-bg);
+            border-radius: 24px;
+            padding: 24px;
+            color: var(--text-dark);
+            position: relative;
+            z-index: 2;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.3);
+            transition: all 0.3s ease;
+            flex-shrink: 0;
+            margin: 0 40px;
+        }
+        .node:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 30px 60px rgba(0, 163, 108, 0.2);
+        }
+
+        /* 阶段标签 */
+        .node-tag {
+            font-size: 10px;
+            font-weight: 800;
+            color: var(--brand-green);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 12px;
+            display: block;
+        }
+
+        .node-title { font-size: 18px; font-weight: 800; margin-bottom: 8px; }
+        .node-desc { font-size: 12px; color: var(--text-muted); line-height: 1.6; }
+
+        /* 关键动作/屏幕预览 */
+        .node-action {
+            margin-top: 16px;
+            padding-top: 16px;
+            border-top: 1px dashed #EEE;
+            font-size: 12px;
+            font-weight: 600;
+            color: var(--brand-green);
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        /* 决策分支样式 */
+        .node.decision {
+            border: 2px solid var(--accent-gold);
+            background: #FFFDF5;
+        }
+        .decision .node-tag { color: var(--accent-gold); }
+
+        /* SVG 连线层 */
+        .connections {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 1;
+            pointer-events: none;
+        }
+
+        /* 特殊标记：重启新芽 */
+        .sprout-icon {
+            width: 20px;
+            height: 20px;
+            background: var(--accent-gold);
+            border-radius: 50%;
+            display: inline-block;
+            vertical-align: middle;
+            margin-right: 5px;
+            box-shadow: 0 0 10px var(--accent-gold);
+        }
+
+    </style>
+</head>
+<body>
+
+    <div class="header">
+        <h1>“有序 YouXu” 用户全旅程思维导图</h1>
+        <p>基于 V3.0 专业版视觉语言 · 森林绿高对比风格</p>
+    </div>
+
+    <div class="map-container">
+        <svg class="connections" width="2000" height="400">
+            <path d="M280,100 H400 M680,100 H800 M1080,100 H1200 M1480,100 H1600" stroke="#00A36C" stroke-width="2" stroke-dasharray="6,4" opacity="0.3" fill="none"/>
+        </svg>
+
+        <div class="node">
+            <span class="node-tag">Phase 01. 播种</span>
+            <div class="node-title">设定年计划 (360天)</div>
+            <div class="node-desc">用户输入宏观愿景。设计重点：极致留白，让用户专注于内心的年度渴望。</div>
+            <div class="node-action">
+                <span>📍 屏幕：Vision Editor</span>
+            </div>
+        </div>
+
+        <div class="node">
+            <span class="node-tag">Phase 02. 分枝</span>
+            <div class="node-title">锁定 10 天专注点</div>
+            <div class="node-desc">AI 协助将大愿景拆解。设计重点：卡片式录入，明确今日微任务。</div>
+            <div class="node-action">
+                <span>📍 屏幕：Cycle Setup</span>
+            </div>
+        </div>
+
+        <div class="node">
+            <span class="node-tag">Phase 03. 灌溉</span>
+            <div class="node-title">每日执行中心 (Home)</div>
+            <div class="node-desc">核心打卡流程。设计重点：翡翠绿满色块进度卡片，成长树实时动态。</div>
+            <div class="node-action">
+                <span>📍 屏幕：Home Dashboard</span>
+            </div>
+        </div>
+
+        <div class="node decision">
+            <span class="node-tag">Phase 04. 决策</span>
+            <div class="node-title">中断与重启逻辑</div>
+            <div class="node-desc">中断2天自动触发。设计重点：非压迫性提醒，提供“任务减半”保护选项。</div>
+            <div class="node-action">
+                <span style="color:var(--accent-gold)">🌱 核心：Restart Sprout</span>
+            </div>
+        </div>
+
+        <div class="node">
+            <span class="node-tag">Phase 05. 林荫</span>
+            <div class="node-title">成长档案回顾</div>
+            <div class="node-desc">汇总 360 天数据。设计重点：带“金色新芽”的艺术树全景，强化成就感。</div>
+            <div class="node-action">
+                <span>📍 屏幕：Growth Archive</span>
+            </div>
+        </div>
+    </div>
+
+    <div style="margin-top: 60px; color: var(--text-muted); font-size: 14px; text-align: center; max-width: 800px; line-height: 1.8;">
+        <strong>设计说明：</strong> 
+        该地图通过横向的线性叙事，将“目标设定、压力拆解、习惯执行、挫折处理、成就汇总”完整串联。
+        每一个节点的视觉规范完全对齐您要求的 <strong>专业版 V3.0 (森林绿 + 实体层叠卡片)</strong>。
+    </div>
+
+</body>
+</html>

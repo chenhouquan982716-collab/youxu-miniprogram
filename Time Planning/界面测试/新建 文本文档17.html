@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>有序 YouXu - 守护你的努力</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@200;300&display=swap');
+        
+        body {
+            font-family: 'Noto Serif SC', serif;
+            background: #F9F9F9; /* 极简暖灰白，降低视觉疲劳 */
+        }
+
+        /* 呼吸的守护光点 */
+        .guardian-light {
+            position: relative;
+            width: 4px;
+            height: 4px;
+            background: #64748b;
+            border-radius: 50%;
+        }
+
+        .guardian-light::after {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 40px;
+            height: 40px;
+            background: rgba(100, 116, 139, 0.15);
+            border-radius: 50%;
+            filter: blur(10px);
+            animation: breathe 4s infinite ease-in-out;
+        }
+
+        @keyframes breathe {
+            0%, 100% { transform: translate(-50%, -50%) scale(1); opacity: 0.3; }
+            50% { transform: translate(-50%, -50%) scale(2.5); opacity: 0.6; }
+        }
+
+        .fade-in {
+            animation: fadeIn 2s ease-out forwards;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(15px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+    </style>
+</head>
+<body class="h-screen flex flex-col items-center justify-between py-24 text-slate-700">
+
+    <div class="text-center px-10 mt-10 fade-in">
+        <h1 class="text-xl md:text-2xl font-extralight tracking-[0.4em] mb-8 text-slate-400">
+            无论你离开多久 努力一直都在
+        </h1>
+        <div class="space-y-4">
+            <p class="text-2xl md:text-3xl font-light tracking-[0.2em] leading-relaxed">
+                你只管去生活
+            </p>
+            <p class="text-2xl md:text-3xl font-light tracking-[0.2em] leading-relaxed">
+                那些微芒的努力我们替你守着
+            </p>
+        </div>
+    </div>
+
+    <div class="guardian-light"></div>
+
+    <div class="text-center w-full px-8 fade-in" style="animation-delay: 0.5s;">
+        <p class="text-slate-400 font-extralight tracking-[0.3em] mb-12 text-sm italic">
+            允许重来 允许重逢
+        </p>
+        
+        <button class="group relative px-16 py-4 bg-transparent border border-slate-200 rounded-full overflow-hidden transition-all duration-700 hover:border-slate-400">
+            <span class="relative z-10 text-sm tracking-[0.6em] font-light text-slate-600 group-hover:text-slate-900 transition-colors">
+                开启守护
+            </span>
+            <div class="absolute inset-0 bg-gradient-to-r from-transparent via-white/40 to-transparent -translate-x-full group-hover:translate-x-full transition-transform duration-1000"></div>
+        </button>
+        
+        <p class="mt-8 text-[10px] text-slate-300 tracking-[0.5em] uppercase">
+            YouXu · Guardian Plan
+        </p>
+    </div>
+
+</body>
+</html>

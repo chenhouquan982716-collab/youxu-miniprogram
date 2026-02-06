@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>有序 YouXu - 专业级视觉预览</title>
+    <style>
+        :root {
+            --brand-green: #00A36C; /* 参考图中的核心森林绿 */
+            --bg-light: #F8F9FA;
+            --text-dark: #1A1A1A;
+            --text-muted: #6C757D;
+            --white: #FFFFFF;
+            --shadow: 0 10px 30px rgba(0,0,0,0.06);
+            --radius-card: 28px;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: "PingFang SC", sans-serif; }
+        body { background-color: #121212; display: flex; justify-content: center; padding: 40px; overflow-x: auto; }
+        
+        .design-canvas { display: flex; gap: 40px; }
+
+        /* 手机框架 - 对标参考图的比例 */
+        .phone-frame {
+            width: 375px; height: 812px; background: var(--bg-light);
+            border-radius: 44px; position: relative; overflow: hidden;
+            border: 8px solid #2a2a2a; display: flex; flex-direction: column;
+            box-shadow: 0 40px 100px rgba(0,0,0,0.5);
+        }
+
+        /* 状态栏模拟 */
+        .status-bar { height: 44px; padding: 0 30px; display: flex; justify-content: space-between; align-items: center; font-size: 12px; font-weight: 600; }
+
+        /* 头部用户信息区 - 对标参考图首屏 */
+        .header { padding: 20px 24px; display: flex; justify-content: space-between; align-items: center; }
+        .user-info h2 { font-size: 22px; font-weight: 700; color: var(--text-dark); }
+        .user-info p { font-size: 13px; color: var(--text-muted); }
+        .avatar { width: 44px; height: 44px; background: #ddd; border-radius: 50%; }
+
+        /* 10天周期进度条 - 更加专业和模块化 [cite: 12] */
+        .cycle-card { margin: 0 24px 24px; padding: 24px; background: var(--brand-green); border-radius: var(--radius-card); color: white; position: relative; overflow: hidden; }
+        .cycle-card h4 { font-size: 14px; opacity: 0.8; font-weight: 400; }
+        .cycle-card .big-num { font-size: 32px; font-weight: 700; margin: 8px 0; }
+        .cycle-dots { display: flex; gap: 6px; margin-top: 15px; }
+        .dot { height: 4px; flex: 1; background: rgba(255,255,255,0.3); border-radius: 2px; }
+        .dot.active { background: white; }
+
+        /* 任务列表 - 参考图中的列表质感 [cite: 17] */
+        .section-title { padding: 0 24px 15px; font-size: 18px; font-weight: 700; color: var(--text-dark); }
+        .task-list { padding: 0 24px; flex: 1; overflow-y: auto; }
+        .task-item { 
+            background: var(--white); padding: 20px; border-radius: 24px; margin-bottom: 16px; 
+            display: flex; align-items: center; justify-content: space-between; box-shadow: var(--shadow);
+        }
+        .task-content h5 { font-size: 16px; font-weight: 600; margin-bottom: 4px; }
+        .task-content p { font-size: 12px; color: var(--text-muted); }
+        .check-circle { width: 28px; height: 28px; border: 2px solid var(--brand-green); border-radius: 50%; }
+
+        /* 底部导航栏 - 对标参考图底部  */
+        .bottom-nav { 
+            height: 84px; background: var(--white); border-top: 1px solid rgba(0,0,0,0.05); 
+            display: flex; justify-content: space-around; align-items: center; padding-bottom: 20px;
+        }
+        .nav-item { width: 24px; height: 24px; background: #E0E0E0; border-radius: 6px; }
+        .nav-item.active { background: var(--brand-green); }
+
+        /* 360天成长树 - 此时作为背景或独立页面组件 [cite: 13] */
+        .tree-container { height: 200px; padding: 0 24px; margin-bottom: 20px; }
+        .tree-viz { background: white; height: 100%; border-radius: var(--radius-card); display: flex; align-items: center; justify-content: center; box-shadow: var(--shadow); position: relative;}
+        .sprout-tag { position: absolute; top: 15px; right: 15px; background: #FFF9E6; color: #D4AF37; font-size: 10px; padding: 4px 8px; border-radius: 10px; font-weight: 700;}
+
+    </style>
+</head>
+<body>
+
+    <div class="design-canvas">
+
+        <div class="phone-frame">
+            <div class="status-bar"><span>9:41</span><span>🔋</span></div>
+            <div class="header">
+                <div class="user-info">
+                    <p>早上好,</p>
+                    <h2>Alex 🍃</h2>
+                </div>
+                <div class="avatar"></div>
+            </div>
+
+            <div class="cycle-card">
+                <h4>第 4 个周期进展</h4>
+                <div class="big-num">Day 04 / 10</div>
+                <div class="cycle-dots">
+                    <div class="dot active"></div><div class="dot active"></div><div class="dot active"></div>
+                    <div class="dot active"></div><div class="dot"></div><div class="dot"></div>
+                    <div class="dot"></div><div class="dot"></div><div class="dot"></div><div class="dot"></div>
+                </div>
+            </div>
+
+            <div class="section-title">今日灌溉计划</div>
+            <div class="task-list">
+                <div class="task-item">
+                    <div class="task-content">
+                        <h5>腹式呼吸练习</h5>
+                        <p>5 分钟 · 目标保持专注</p>
+                    </div>
+                    <div class="check-circle"></div>
+                </div>
+                <div class="task-item">
+                    <div class="task-content">
+                        <h5>阅读《有序》指南</h5>
+                        <p>10 分钟 · 建立心理韧性</p>
+                    </div>
+                    <div class="check-circle"></div>
+                </div>
+            </div>
+
+            <div class="tree-container">
+                <div class="tree-viz">
+                    <span class="sprout-tag">重启新芽 · Day 32</span>
+                    <svg viewBox="0 0 100 60" width="100" height="60">
+                        <path d="M50,60 Q50,40 55,20" fill="none" stroke="#00A36C" stroke-width="2" />
+                        <circle fill="#D4AF37" cx="52" cy="40" r="3" />
+                    </svg>
+                    <p style="position:absolute; bottom:15px; font-size:10px; color:var(--text-muted);">360天总进度: 12%</p>
+                </div>
+            </div>
+
+            <div class="bottom-nav">
+                <div class="nav-item active"></div>
+                <div class="nav-item"></div>
+                <div class="nav-item" style="width:48px; height:48px; border-radius:50%; margin-top:-20px; box-shadow: 0 10px 20px rgba(0,163,108,0.3);"></div>
+                <div class="nav-item"></div>
+                <div class="nav-item"></div>
+            </div>
+        </div>
+
+    </div>
+
+</body>
+</html>

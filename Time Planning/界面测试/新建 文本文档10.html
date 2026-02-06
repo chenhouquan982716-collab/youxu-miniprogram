@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>有序 YouXu - 种子萌发：逻辑与界面并排预览</title>
+    <style>
+        :root {
+            --brand-green: #00A36C;
+            --bg-dark: #121212;
+            --bg-phone: #F8F9FA;
+            --white: #FFFFFF;
+            --text-dark: #1A1A1A;
+            --text-muted: #6C757D;
+            --radius-phone: 54px;
+            --radius-card: 32px;
+            --shadow: 0 10px 40px rgba(0,0,0,0.1);
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: "Inter", "PingFang SC", sans-serif; }
+        
+        body { 
+            background-color: var(--bg-dark); 
+            color: white; 
+            padding: 40px;
+            min-width: 1600px; /* 确保并排空间充足 */
+        }
+
+        .header { margin-bottom: 40px; border-bottom: 1px solid rgba(255,255,255,0.1); padding-bottom: 20px; }
+        .header h1 { font-size: 28px; font-weight: 800; color: var(--brand-green); }
+
+        /* 主容器：左右布局 */
+        .main-container { display: flex; gap: 60px; align-items: flex-start; }
+
+        /* 左侧：深度逻辑导图 */
+        .logic-panel { width: 500px; flex-shrink: 0; }
+        .phase-tag { background: var(--brand-green); color: white; padding: 8px 20px; border-radius: 50px; font-weight: 800; display: inline-block; margin-bottom: 30px; }
+        
+        .step-node { position: relative; padding-left: 30px; margin-bottom: 60px; }
+        .step-node::before { content: ""; position: absolute; left: 0; top: 0; width: 4px; height: 100%; background: var(--brand-green); border-radius: 2px; opacity: 0.3; }
+        .step-node.active::before { opacity: 1; }
+
+        .node-content { background: rgba(255,255,255,0.05); padding: 20px; border-radius: 20px; border: 1px solid rgba(255,255,255,0.1); }
+        .node-num { font-size: 10px; font-weight: 800; color: var(--brand-green); margin-bottom: 5px; display: block; }
+        .node-title { font-size: 18px; font-weight: 800; margin-bottom: 10px; }
+        .branch-info { margin-top: 15px; padding-top: 15px; border-top: 1px dashed rgba(255,255,255,0.1); }
+        .branch-item { font-size: 12px; color: #BBB; margin-bottom: 8px; }
+        .branch-item strong { color: var(--brand-green); }
+
+        /* 右侧：手机界面预览 */
+        .preview-panel { display: flex; gap: 30px; overflow-x: auto; padding-bottom: 40px; }
+
+        .phone-mockup {
+            width: 320px; height: 690px; background: var(--bg-phone); border-radius: var(--radius-phone);
+            border: 6px solid #2a2a2a; position: relative; overflow: hidden; flex-shrink: 0;
+            box-shadow: 0 30px 60px rgba(0,0,0,0.5); display: flex; flex-direction: column;
+        }
+
+        /* UI 元素 */
+        .ui-padding { padding: 40px 20px 20px; }
+        .ui-btn { background: var(--brand-green); color: white; border: none; border-radius: 16px; padding: 14px; width: 100%; font-size: 14px; font-weight: 700; cursor: pointer; }
+        .ui-card { background: var(--white); border-radius: 24px; padding: 20px; box-shadow: var(--shadow); margin-bottom: 15px; }
+        .ui-input { background: #EDF0F2; border: none; border-radius: 12px; width: 100%; padding: 14px; font-size: 14px; margin-top: 8px; font-weight: 600; outline: none; }
+        
+        /* 聊天气泡 */
+        .bubble { max-width: 85%; padding: 12px; border-radius: 16px; font-size: 13px; line-height: 1.4; margin-bottom: 10px; }
+        .ai { background: white; color: var(--text-dark); align-self: flex-start; border-bottom-left-radius: 4px; box-shadow: var(--shadow); }
+        .user { background: var(--brand-green); color: white; align-self: flex-end; border-bottom-right-radius: 4px; margin-left: auto; }
+
+    </style>
+</head>
+<body>
+
+    <div class="header">
+        <h1>种子萌发 (Phase 01) · 逻辑与界面精准对齐画布</h1>
+    </div>
+
+    <div class="main-container">
+        
+        <div class="logic-panel">
+            <div class="phase-tag">种子萌发路径</div>
+
+            <div class="step-node active">
+                <div class="node-content">
+                    <span class="node-num">STEP 01</span>
+                    <div class="node-title">登录 / 注册</div>
+                    <div class="branch-info">
+                        <div class="branch-item"><strong>分支 A：</strong> 新用户进入向导</div>
+                        <div class="branch-item"><strong>分支 B：</strong> 老用户直达首页</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="step-node active">
+                <div class="node-content">
+                    <span class="node-num">STEP 02</span>
+                    <div class="node-title">年度愿景设定</div>
+                    <div class="branch-info">
+                        <div class="branch-item"><strong>说明：</strong> 定义 360 天“基因”</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="step-node active">
+                <div class="node-content">
+                    <span class="node-num">STEP 03</span>
+                    <div class="node-title">AI 引导对话</div>
+                    <div class="branch-info">
+                        <div class="branch-item"><strong>分支：</strong> 根据目标难度建议强度</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="step-node active">
+                <div class="node-content">
+                    <span class="node-num">STEP 04</span>
+                    <div class="node-title">播下种子 (成功)</div>
+                    <div class="branch-info">
+                        <div class="branch-item"><strong>动作：</strong> 触发震动，开启倒计时</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="preview-panel">
+            
+            <div class="phone-mockup">
+                <div class="ui-padding" style="flex:1; display:flex; flex-direction:column; justify-content:center; align-items:center; text-align:center;">
+                    <div style="width:60px; height:60px; background:var(--brand-green); border-radius:18px; margin-bottom:20px;"></div>
+                    <h3 style="color:var(--text-dark); font-weight:800;">有序 YouXu</h3>
+                </div>
+                <div class="ui-padding">
+                    <button class="ui-btn" style="background:#07C160; margin-bottom:10px;">微信一键登录</button>
+                    <button class="ui-btn" style="background:transparent; color:var(--text-muted);">手机号登录</button>
+                </div>
+            </div>
+
+            <div class="phone-mockup">
+                <div class="ui-padding">
+                    <h2 style="color:var(--text-dark); font-weight:800; line-height:1.2;">你想在这一年，<br/>长成什么样？</h2>
+                    <div style="margin-top:40px;">
+                        <label style="font-size:11px; font-weight:800; color:var(--text-muted);">年度核心愿景</label>
+                        <input class="ui-input" type="text" placeholder="例如：成为自由潜水员">
+                    </div>
+                </div>
+                <div style="flex:1"></div>
+                <div class="ui-padding"><button class="ui-btn">下一步</button></div>
+            </div>
+
+            <div class="phone-mockup">
+                <div class="ui-padding" style="padding-bottom:10px; border-bottom:1px solid #EEE;">
+                    <h4 style="color:var(--text-dark); font-weight:800;">AI 引导员</h4>
+                </div>
+                <div style="flex:1; padding:20px; display:flex; flex-direction:column;">
+                    <div class="bubble ai">“自由潜水员”是一个充满挑战的方向。你觉得这 360 天里，核心改变是什么？</div>
+                    <div class="bubble user">我想先从闭气技巧开始。</div>
+                    <div class="bubble ai">明白了。那我们每 10 天为一个周期，循序渐进练习可以吗？</div>
+                </div>
+                <div class="ui-padding" style="display:flex; gap:10px;">
+                    <button class="ui-btn">是的，我愿意</button>
+                </div>
+            </div>
+
+            <div class="phone-mockup">
+                <div class="ui-padding" style="text-align:center;">
+                    <div class="ui-card" style="margin-top:40px; border:2px solid var(--brand-green);">
+                        <div style="font-size:40px; margin-bottom:20px;">🌱</div>
+                        <h3 style="color:var(--text-dark); font-weight:800;">愿景已播种</h3>
+                        <p style="font-size:12px; color:var(--text-muted); margin-top:10px;">Alex，你的 360 天成长旅程正式开启。</p>
+                        <div style="background:#F8F9FA; padding:15px; border-radius:12px; margin-top:20px; text-align:left;">
+                            <span style="font-size:10px; color:var(--brand-green); font-weight:800;">初始基因：韧性</span>
+                        </div>
+                    </div>
+                </div>
+                <div style="flex:1"></div>
+                <div class="ui-padding"><button class="ui-btn">进入第一个 10 天周期</button></div>
+            </div>
+
+        </div>
+    </div>
+</body>
+</html>

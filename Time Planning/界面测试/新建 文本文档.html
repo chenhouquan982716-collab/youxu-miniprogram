@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>有序 YouXu - 执行中心 V2.0</title>
+    <style>
+        :root {
+            /* 重新定义的莫兰迪色盘 - 更具灰度，更高级 */
+            --bg-gradient: linear-gradient(135deg, #F0F2EE 0%, #E6E9E1 100%);
+            --primary-sage: #8BA88E;
+            --muted-sage: rgba(139, 168, 142, 0.15);
+            --text-deep: #3D443E;
+            --text-light: #8E968F;
+            --accent-sprout: #D4AF37; /* 金色新芽 */
+            --glass-white: rgba(255, 255, 255, 0.6);
+            --shadow-soft: 0 15px 35px rgba(0, 0, 0, 0.05);
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: "PingFang SC", "Microsoft YaHei", sans-serif; }
+
+        body {
+            background-color: #1a1a1a;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+        }
+
+        /* 模拟手机容器 */
+        .phone-frame {
+            width: 390px;
+            height: 844px;
+            background: var(--bg-gradient);
+            border-radius: 50px;
+            position: relative;
+            overflow: hidden;
+            box-shadow: 0 0 100px rgba(0,0,0,0.4);
+            color: var(--text-deep);
+            border: 8px solid #2a2a2a;
+        }
+
+        /* 顶部情感化标题 */
+        .header {
+            padding: 60px 30px 20px;
+        }
+        .date { font-size: 14px; color: var(--text-light); letter-spacing: 1px; margin-bottom: 5px; }
+        .greeting { font-size: 24px; font-weight: 300; letter-spacing: -0.5px; }
+
+        /* 10天周期进度条 - 极简线条风 */
+        .cycle-section {
+            padding: 0 30px;
+            margin-top: 20px;
+        }
+        .cycle-info { display: flex; justify-content: space-between; font-size: 12px; color: var(--text-light); margin-bottom: 10px; }
+        .progress-track {
+            height: 4px;
+            background: rgba(0,0,0,0.05);
+            border-radius: 2px;
+            display: flex;
+            gap: 4px;
+        }
+        .progress-segment {
+            flex: 1;
+            height: 100%;
+            background: var(--muted-sage);
+            border-radius: 2px;
+            transition: all 0.5s ease;
+        }
+        .progress-segment.active { background: var(--primary-sage); box-shadow: 0 0 10px rgba(139, 168, 142, 0.4); }
+        .progress-segment.current { 
+            background: var(--primary-sage); 
+            animation: pulse 2s infinite; 
+        }
+
+        @keyframes pulse {
+            0% { opacity: 0.4; transform: scaleY(1); }
+            50% { opacity: 1; transform: scaleY(1.8); }
+            100% { opacity: 0.4; transform: scaleY(1); }
+        }
+
+        /* 360天成长树 - 艺术化展示 */
+        .tree-viewport {
+            height: 380px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            position: relative;
+        }
+        .tree-svg { width: 80%; height: 80%; filter: drop-shadow(0 10px 20px rgba(0,0,0,0.05)); }
+        
+        /* 任务卡片 - 玻璃拟态 */
+        .task-container {
+            padding: 0 25px;
+            position: absolute;
+            bottom: 40px;
+            width: 100%;
+        }
+        .task-card {
+            background: var(--glass-white);
+            backdrop-filter: blur(15px);
+            -webkit-backdrop-filter: blur(15px);
+            border-radius: 35px;
+            padding: 30px;
+            box-shadow: var(--shadow-soft);
+            border: 1px solid rgba(255,255,255,0.4);
+            transform: translateY(0);
+            transition: transform 0.3s ease;
+        }
+        .task-card:hover { transform: translateY(-5px); }
+        
+        .task-meta { font-size: 11px; color: var(--primary-sage); font-weight: 600; text-transform: uppercase; letter-spacing: 2px; margin-bottom: 15px; display: block;}
+        .task-name { font-size: 20px; font-weight: 500; margin-bottom: 10px; line-height: 1.4; }
+        .task-tip { font-size: 14px; color: var(--text-light); line-height: 1.6; }
+
+        /* 完成按钮 */
+        .done-btn {
+            margin-top: 25px;
+            width: 100%;
+            height: 55px;
+            background: var(--primary-sage);
+            color: white;
+            border: none;
+            border-radius: 20px;
+            font-size: 16px;
+            font-weight: 500;
+            cursor: pointer;
+            box-shadow: 0 10px 20px rgba(139, 168, 142, 0.3);
+            transition: all 0.3s;
+        }
+        .done-btn:active { transform: scale(0.98); background: #7a967c; }
+
+        /* 新芽标记 */
+        .sprout-dot {
+            fill: var(--accent-sprout);
+            animation: sprout-glow 3s infinite;
+        }
+        @keyframes sprout-glow {
+            0%, 100% { opacity: 0.6; r: 3; }
+            50% { opacity: 1; r: 5; }
+        }
+        .sprout-text { font-size: 10px; fill: var(--accent-sprout); font-weight: 500; }
+
+    </style>
+</head>
+<body>
+
+<div class="phone-frame">
+    <div class="header">
+        <div class="date">MONDAY, JAN 19</div>
+        <div class="greeting">今天，<br/>也是有序的一天。</div>
+    </div>
+
+    <div class="cycle-section">
+        <div class="cycle-info">
+            <span>第 4 个周期</span>
+            <span>Day 4 / 10</span>
+        </div>
+        <div class="progress-track">
+            <div class="progress-segment active"></div>
+            <div class="progress-segment active"></div>
+            <div class="progress-segment active"></div>
+            <div class="progress-segment current"></div>
+            <div class="progress-segment"></div>
+            <div class="progress-segment"></div>
+            <div class="progress-segment"></div>
+            <div class="progress-segment"></div>
+            <div class="progress-segment"></div>
+            <div class="progress-segment"></div>
+        </div>
+    </div>
+
+    <div class="tree-viewport">
+        <svg class="tree-svg" viewBox="0 0 200 200">
+            <path d="M100,180 Q100,140 105,100 T110,30" fill="none" stroke="#8BA88E" stroke-width="2" stroke-linecap="round" opacity="0.4"/>
+            <path d="M105,110 Q80,90 60,85" fill="none" stroke="#8BA88E" stroke-width="1.5" stroke-linecap="round" opacity="0.3"/>
+            <path d="M108,70 Q130,50 150,45" fill="none" stroke="#8BA88E" stroke-width="1.5" stroke-linecap="round" opacity="0.3"/>
+            
+            <circle fill="#8BA88E" cx="110" cy="30" r="3" />
+            <circle fill="#8BA88E" cx="60" cy="85" r="2.5" />
+            <circle fill="#8BA88E" cx="150" cy="45" r="2.5" />
+            <circle fill="#8BA88E" cx="95" cy="50" r="2" opacity="0.5"/>
+
+            <g>
+                <circle class="sprout-dot" cx="102" cy="135" r="4" />
+                <text x="112" y="140" class="sprout-text">重启新芽 Day 32</text>
+                <path d="M102,135 L115,135" stroke="#D4AF37" stroke-width="0.5" opacity="0.5"/>
+            </g>
+        </svg>
+    </div>
+
+    <div class="task-container">
+        <div class="task-card">
+            <span class="task-meta">Today's Focus</span>
+            <div class="task-name">静心阅读 10 分钟</div>
+            <div class="task-tip">即便只读一页，也是对自己承诺的兑现。</div>
+            <button class="done-btn">已完成，标记今日成长</button>
+        </div>
+    </div>
+</div>
+
+</body>
+</html>

@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>有序 YouXu - 全路径专业视觉看板</title>
+    <style>
+        :root {
+            --brand-green: #00A36C;      /* 您认可的森林绿 */
+            --bg-light: #F8F9FA;         /* 干净的浅灰底 */
+            --white: #FFFFFF;
+            --text-dark: #1A1A1A;        /* 加深字体，增加对比 */
+            --text-muted: #6C757D;
+            --accent-gold: #FFC107;      /* 新芽高亮金 */
+            --radius-card: 32px;
+            --radius-btn: 20px;
+            --shadow: 0 10px 30px rgba(0,0,0,0.06);
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: "Inter", "PingFang SC", sans-serif; }
+        body { background-color: #121212; padding: 60px; overflow-x: auto; white-space: nowrap; }
+
+        .board-info { position: sticky; left: 0; margin-bottom: 50px; color: white; }
+        .board-info h1 { font-weight: 800; font-size: 32px; letter-spacing: -1px; }
+        
+        .design-canvas { display: inline-flex; gap: 40px; }
+
+        /* 页面包装 */
+        .page-box { display: inline-block; vertical-align: top; white-space: normal; }
+        .page-tag { color: var(--brand-green); font-size: 13px; font-weight: 800; margin-bottom: 20px; text-align: center; text-transform: uppercase; }
+
+        /* 手机框架 */
+        .phone {
+            width: 375px; height: 812px; background: var(--bg-light); border-radius: 54px;
+            position: relative; overflow: hidden; border: 8px solid #2a2a2a;
+            box-shadow: 0 40px 100px rgba(0,0,0,0.8); display: flex; flex-direction: column;
+        }
+
+        /* 统一组件 */
+        .header { padding: 40px 24px 20px; }
+        .header h2 { font-size: 28px; font-weight: 800; color: var(--text-dark); line-height: 1.2; }
+        .header p { font-size: 14px; color: var(--text-muted); margin-top: 8px; }
+
+        .card { background: var(--white); border-radius: var(--radius-card); padding: 24px; box-shadow: var(--shadow); border: 1px solid rgba(0,0,0,0.02); }
+        .btn { background: var(--brand-green); color: white; border: none; border-radius: var(--radius-btn); padding: 18px; width: 100%; font-size: 16px; font-weight: 700; cursor: pointer; transition: 0.2s; }
+        .btn:active { transform: scale(0.98); }
+        .input-box { background: #EDF0F2; border: none; border-radius: 16px; width: 100%; padding: 18px; font-size: 16px; color: var(--text-dark); outline: none; margin-top: 10px; font-weight: 600; }
+
+        /* 特定元素 */
+        .cycle-progress { display: flex; gap: 4px; margin: 20px 0; }
+        .bar { flex: 1; height: 6px; background: #E9ECEF; border-radius: 3px; }
+        .bar.filled { background: var(--brand-green); }
+        
+        .sprout-tag { background: #FFF9E6; color: #D4AF37; font-size: 10px; padding: 4px 8px; border-radius: 10px; font-weight: 800; display: inline-block; }
+
+        /* 底部导航 */
+        .nav { height: 84px; background: var(--white); display: flex; justify-content: space-around; align-items: center; border-top: 1px solid rgba(0,0,0,0.05); }
+        .nav-dot { width: 24px; height: 24px; background: #E9ECEF; border-radius: 7px; }
+        .nav-dot.active { background: var(--brand-green); }
+
+    </style>
+</head>
+<body>
+
+    <div class="board-info">
+        <h1>“有序 YouXu” 视觉 V3.0 专业版预览</h1>
+        <p>Style: Forest Green · Bold Typography · Professional Performance UI</p>
+    </div>
+
+    <div class="design-canvas">
+
+        <div class="page-box">
+            <div class="page-tag">01 Vision</div>
+            <div class="phone">
+                <div class="header">
+                    <h2>设定你的<br/>生长方向</h2>
+                    <p>360 天的旅程从这里开始</p>
+                </div>
+                <div style="padding: 0 24px;">
+                    <label style="font-size:12px; font-weight:800; color:var(--text-muted); text-transform:uppercase;">年度愿景</label>
+                    <input class="input-box" type="text" placeholder="例如：成为自由潜水员">
+                    
+                    <div class="card" style="margin-top:40px;">
+                        <p style="font-size:14px; color:var(--text-muted); line-height:1.6;">“愿景将决定成长树的形态。一旦播下种子，你只需负责持续灌溉。”</p>
+                    </div>
+                </div>
+                <div style="flex:1"></div>
+                <div style="padding: 24px;"><button class="btn">播下种子</button></div>
+            </div>
+        </div>
+
+        <div class="page-box">
+            <div class="page-tag">02 Cycle</div>
+            <div class="phone">
+                <div class="header">
+                    <h2>聚焦接下来的<br/>10 天。</h2>
+                </div>
+                <div style="padding: 0 24px;">
+                    <label style="font-size:12px; font-weight:800; color:var(--text-muted);">本周期重心</label>
+                    <input class="input-box" type="text" placeholder="每天练习闭气 2 分钟">
+                    
+                    <div style="margin-top:30px;">
+                        <label style="font-size:12px; font-weight:800; color:var(--text-muted);">今日微任务</label>
+                        <input class="input-box" style="font-size:14px;" type="text" placeholder="腹式呼吸练习 5min">
+                        <input class="input-box" style="font-size:14px;" type="text" placeholder="记录一次闭气时长">
+                    </div>
+                </div>
+                <div style="flex:1"></div>
+                <div style="padding: 24px;"><button class="btn">进入执行中心</button></div>
+            </div>
+        </div>
+
+        <div class="page-box">
+            <div class="page-tag">03 Home</div>
+            <div class="phone">
+                <div class="header" style="padding-bottom:10px;">
+                    <div style="display:flex; justify-content:space-between; align-items:center;">
+                        <h2 style="font-size:20px;">Alex 🍃</h2>
+                        <div style="width:40px; height:40px; background:#DEE2E6; border-radius:50%;"></div>
+                    </div>
+                </div>
+                
+                <div style="padding: 0 24px;">
+                    <div class="card" style="background:var(--brand-green); color:white;">
+                        <p style="font-size:12px; opacity:0.8;">第 4 个周期</p>
+                        <h1 style="font-size:36px; margin:5px 0;">Day 04 <small style="font-size:16px; opacity:0.6;">/ 10</small></h1>
+                        <div class="cycle-progress">
+                            <div class="bar filled"></div><div class="bar filled"></div><div class="bar filled"></div><div class="bar filled"></div>
+                            <div class="bar"></div><div class="bar"></div><div class="bar"></div><div class="bar"></div><div class="bar"></div><div class="bar"></div>
+                        </div>
+                    </div>
+                </div>
+
+                <div style="flex:1; display:flex; align-items:center; justify-content:center; position:relative;">
+                    <svg viewBox="0 0 100 100" width="160">
+                        <path d="M50,90 Q50,60 55,20" fill="none" stroke="#00A36C" stroke-width="3" />
+                        <circle fill="#FFC107" cx="52" cy="65" r="4" />
+                    </svg>
+                    <div class="sprout-tag" style="position:absolute; bottom:30%; right:20%;">重启新芽 · D32</div>
+                </div>
+
+                <div style="padding: 24px;">
+                    <div class="card">
+                        <div style="display:flex; justify-content:space-between; align-items:center;">
+                            <div>
+                                <h4 style="font-size:16px; font-weight:800;">腹式呼吸练习</h4>
+                                <p style="font-size:12px; color:var(--text-muted);">5 分钟 · 专注灌溉</p>
+                            </div>
+                            <div style="width:32px; height:32px; border:3px solid var(--brand-green); border-radius:50%;"></div>
+                        </div>
+                    </div>
+                </div>
+                <div class="nav">
+                    <div class="nav-dot active"></div><div class="nav-dot"></div>
+                    <div style="width:48px; height:48px; background:var(--brand-green); border-radius:50%; margin-top:-20px; box-shadow:0 10px 20px rgba(0,163,108,0.3);"></div>
+                    <div class="nav-dot"></div><div class="nav-dot"></div>
+                </div>
+            </div>
+        </div>
+
+        <div class="page-box">
+            <div class="page-tag">04 Pause</div>
+            <div class="phone">
+                <div class="header" style="text-align:center; padding-top:100px;">
+                    <h2 style="font-size:32px;">累了吗？</h2>
+                    <p style="font-size:16px; line-height:1.6; padding:0 20px; margin-top:20px;">已经中断了 2 天，<br/>这没什么大不了。深呼吸，<br/>我们在这里等你回来。</p>
+                </div>
+                <div style="flex:1"></div>
+                <div style="padding: 24px; display:flex; flex-direction:column; gap:12px;">
+                    <button class="btn">我想继续尝试</button>
+                    <button class="btn" style="background:#E9ECEF; color:var(--text-muted);">进入重启决策</button>
+                </div>
+            </div>
+        </div>
+
+        <div class="page-box">
+            <div class="page-tag">05 Restart</div>
+            <div class="phone">
+                <div class="header">
+                    <h2>重新出发，<br/>开出新芽。</h2>
+                    <p>整理心情，选择一种更轻松的节奏。</p>
+                </div>
+                <div style="padding: 0 24px; display:flex; flex-direction:column; gap:16px;">
+                    <div class="card" style="border-left: 6px solid var(--brand-green);">
+                        <h4 style="font-weight:800;">局部重启 (推荐)</h4>
+                        <p style="font-size:12px; color:var(--text-muted); margin-top:5px;">保持 10 天周期进度，仅重置今日任务。</p>
+                    </div>
+                    <div class="card">
+                        <h4 style="font-weight:800;">全局轻重启</h4>
+                        <p style="font-size:12px; color:var(--text-muted); margin-top:5px;">周期清零，获得 3 天“任务减半”保护期。</p>
+                    </div>
+                    <div style="display:flex; justify-content:space-between; align-items:center; padding:10px;">
+                        <span style="font-size:14px; font-weight:700;">任务量自动减半</span>
+                        <div style="width:44px; height:24px; background:var(--brand-green); border-radius:12px; position:relative;">
+                            <div style="width:18px; height:18px; background:white; border-radius:50%; position:absolute; right:3px; top:3px;"></div>
+                        </div>
+                    </div>
+                </div>
+                <div style="flex:1"></div>
+                <div style="padding: 24px;"><button class="btn">确认重启 · 生成新芽</button></div>
+            </div>
+        </div>
+
+        <div class="page-box">
+            <div class="page-tag">06 Archive</div>
+            <div class="phone">
+                <div class="header">
+                    <h2>Alex 的成长轨迹</h2>
+                </div>
+                <div style="padding: 0 24px;">
+                    <div class="card" style="height:350px; text-align:center;">
+                        <svg viewBox="0 0 100 100" width="100%" height="240">
+                            <path d="M50,90 Q50,60 55,20" fill="none" stroke="#00A36C" stroke-width="4" />
+                            <circle fill="#FFC107" cx="52" cy="65" r="5" />
+                            <circle fill="#FFC107" cx="54" cy="45" r="5" />
+                        </svg>
+                        <h4 style="font-weight:800; margin-top:10px;">360天森林</h4>
+                        <p style="font-size:12px; color:var(--text-muted);">已收集 2 枚重启新芽</p>
+                    </div>
+                    <div style="display:grid; grid-template-columns:1fr 1fr; gap:16px; margin-top:20px;">
+                        <div class="card" style="padding:15px; text-align:center;">
+                            <h2 style="color:var(--brand-green);">88%</h2>
+                            <p style="font-size:10px; font-weight:800;">执行力</p>
+                        </div>
+                        <div class="card" style="padding:15px; text-align:center;">
+                            <h2 style="color:var(--brand-green);">12</h2>
+                            <p style="font-size:10px; font-weight:800;">累积周期</p>
+                        </div>
+                    </div>
+                </div>
+                <div style="flex:1"></div>
+                <div class="nav"><div class="nav-dot"></div><div class="nav-dot"></div><div class="nav-dot"></div><div class="nav-dot active"></div></div>
+            </div>
+        </div>
+
+    </div>
+</body>
+</html>

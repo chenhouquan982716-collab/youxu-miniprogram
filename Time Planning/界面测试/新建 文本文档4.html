@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>有序 YouXu - 用户全旅程设计看板</title>
+    <style>
+        :root {
+            --bg-canvas: #121212;
+            --bg-phone: linear-gradient(135deg, #F2F4F0 0%, #E2E6DE 100%);
+            --primary-sage: #8BA88E;
+            --accent-gold: #D4AF37;
+            --text-main: #3D443E;
+            --text-muted: #8E968F;
+            --glass: rgba(255, 255, 255, 0.5);
+            --shadow: 0 20px 40px rgba(0,0,0,0.1);
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: "PingFang SC", "STHeiti", sans-serif; }
+        body { background-color: var(--bg-canvas); padding: 60px; overflow-x: auto; white-space: nowrap; }
+
+        /* 看板标题区 */
+        .header-info { position: sticky; left: 0; margin-bottom: 50px; color: white; }
+        .header-info h1 { font-weight: 300; font-size: 32px; letter-spacing: 4px; }
+        .header-info p { opacity: 0.5; font-size: 14px; margin-top: 10px; }
+
+        .user-flow-container { display: inline-flex; gap: 50px; padding-bottom: 100px; }
+
+        /* 页面包装器 */
+        .step-box { display: inline-block; vertical-align: top; white-space: normal; }
+        .step-label { color: var(--primary-sage); font-size: 13px; font-weight: 600; margin-bottom: 15px; text-align: center; letter-spacing: 1px; }
+        .step-desc { color: #666; font-size: 12px; margin-bottom: 25px; text-align: center; max-width: 375px; height: 34px; overflow: hidden; }
+
+        /* 手机外壳 */
+        .phone {
+            width: 375px; height: 812px; background: var(--bg-phone); border-radius: 54px;
+            position: relative; overflow: hidden; border: 8px solid #2a2a2a;
+            box-shadow: 0 40px 80px rgba(0,0,0,0.6); display: flex; flex-direction: column;
+            transition: transform 0.3s;
+        }
+        .phone:hover { transform: translateY(-10px); }
+
+        /* 通用 UI 组件 */
+        .padding { padding: 60px 30px 30px; }
+        .glass-card { background: var(--glass); backdrop-filter: blur(15px); border-radius: 32px; border: 1px solid rgba(255,255,255,0.4); padding: 25px; box-shadow: var(--shadow); }
+        .btn { background: var(--primary-sage); color: white; border: none; border-radius: 20px; padding: 18px; width: 100%; font-size: 16px; font-weight: 500; cursor: pointer; transition: 0.3s; }
+        .btn-outline { background: transparent; border: 1.5px solid var(--primary-sage); color: var(--primary-sage); }
+        
+        .input-line { background: transparent; border: none; border-bottom: 1.5px solid rgba(139, 168, 142, 0.3); width: 100%; padding: 12px 0; font-size: 18px; color: var(--text-main); outline: none; margin-top: 10px; }
+        .input-line:focus { border-bottom-color: var(--primary-sage); }
+
+        /* 特定页面样式 */
+        .tree-svg { width: 100%; height: 300px; }
+        .sprout-anim { animation: glow 2s infinite; fill: var(--accent-gold); }
+        @keyframes glow { 0%,100%{opacity: 0.5; r:3;} 50%{opacity: 1; r:5;} }
+
+        /* 连接箭头效果 */
+        .flow-arrow { display: flex; align-items: center; justify-content: center; color: #444; font-size: 30px; }
+    </style>
+</head>
+<body>
+
+    <div class="header-info">
+        <h1>“有序 YouXu” 用户全旅程视觉看板</h1>
+        <p>User Path: From Vision Setting to Resilience Growth · V2.0 Premium Design</p>
+    </div>
+
+    <div class="user-flow-container">
+
+        <div class="step-box">
+            <div class="step-label">STEP 01. 设定年计划</div>
+            <div class="step-desc">用户首次进入或开启新篇章，设定 360 天的宏观愿景。</div>
+            <div class="phone">
+                <div class="padding">
+                    <span style="color:var(--primary-sage); font-size:12px; letter-spacing:2px;">VISION · 360 DAYS</span>
+                    <h2 style="font-weight:300; margin-top:10px; line-height:1.4;">你想在这一年，<br/>长成什么样的自己？</h2>
+                    <div style="margin-top:60px;">
+                        <label style="font-size:12px; color:var(--text-muted);">输入你的年度核心愿景</label>
+                        <input class="input-line" type="text" placeholder="例如：成为一名自由潜水员">
+                    </div>
+                    <div style="margin-top:40px;" class="glass-card">
+                        <p style="font-size:13px; color:var(--text-muted); line-height:1.6;">“愿景将成为成长树的基因，决定它未来的形态与颜色。”</p>
+                    </div>
+                </div>
+                <div style="flex:1"></div>
+                <div class="padding"><button class="btn">播下种子</button></div>
+            </div>
+        </div>
+
+        <div class="step-box">
+            <div class="step-label">STEP 02. 设定 10 天专注点</div>
+            <div class="step-desc">将大目标拆解到可感知的 10 天周期，降低压力。</div>
+            <div class="phone">
+                <div class="padding">
+                    <span style="color:var(--primary-sage); font-size:12px; letter-spacing:2px;">CYCLE · 10 DAYS</span>
+                    <h2 style="font-weight:300; margin-top:10px; line-height:1.4;">这十天，<br/>只想做好的那一件事。</h2>
+                    <div style="margin-top:60px;">
+                        <label style="font-size:12px; color:var(--text-muted);">这十天的焦点是？</label>
+                        <input class="input-line" type="text" placeholder="例如：每天练习闭气 2 分钟">
+                    </div>
+                    <div style="margin-top:30px;">
+                        <label style="font-size:12px; color:var(--text-muted);">对应的微动作 (每日任务)</label>
+                        <input class="input-line" style="font-size:15px;" type="text" placeholder="动作 1: 腹式呼吸练习 5min">
+                        <input class="input-line" style="font-size:15px;" type="text" placeholder="动作 2: 记录一次闭气时长">
+                    </div>
+                </div>
+                <div style="flex:1"></div>
+                <div class="padding"><button class="btn">开始本周期</button></div>
+            </div>
+        </div>
+
+        <div class="step-box">
+            <div class="step-label">STEP 03. 每日灌溉</div>
+            <div class="step-desc">核心执行页。展示成长树微缩图和今日微任务。</div>
+            <div class="phone">
+                <div class="padding" style="padding-bottom:10px;">
+                    <div style="display:flex; justify-content:space-between; align-items:center;">
+                        <span style="font-size:12px; color:var(--text-muted);">第 4 个周期 · Day 4</span>
+                        <div style="width:10px; height:10px; background:var(--primary-sage); border-radius:50%;"></div>
+                    </div>
+                    <h2 style="font-weight:300; margin-top:15px;">今天，<br/>也是有序的一天。</h2>
+                </div>
+                <div style="flex:1; display:flex; align-items:center; justify-content:center;">
+                    <svg class="tree-svg" viewBox="0 0 200 200">
+                        <path d="M100,180 Q100,140 105,100 T110,40" fill="none" stroke="#8BA88E" stroke-width="2.5" opacity="0.6"/>
+                        <circle class="sprout-anim" cx="102" cy="135" r="4" />
+                    </svg>
+                </div>
+                <div class="padding">
+                    <div class="glass-card">
+                        <span style="font-size:10px; color:var(--primary-sage); letter-spacing:1px;">TODAY'S SEED</span>
+                        <h3 style="margin:8px 0; font-weight:500;">腹式呼吸练习 5min</h3>
+                        <p style="font-size:13px; color:var(--text-muted); margin-bottom:15px;">不需要很完美，只要坐下来就开始了。</p>
+                        <button class="btn">完成灌溉</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="step-box">
+            <div class="step-label">STEP 04. 允许暂缓</div>
+            <div class="step-desc">当监测到 2 天未打卡，系统弹出非压力性的关怀。</div>
+            <div class="phone" style="background: linear-gradient(135deg, #EBECE8 0%, #D8DCD3 100%);">
+                <div class="padding" style="text-align:center; padding-top:100px;">
+                    <div style="width:60px; height:60px; background:white; border-radius:50%; display:inline-flex; align-items:center; justify-content:center; margin-bottom:30px;">
+                        <span style="font-size:24px;">🍃</span>
+                    </div>
+                    <h2 style="font-weight:300; margin-bottom:20px;">感觉有点累了吗？</h2>
+                    <p style="font-size:15px; color:var(--text-muted); line-height:1.8;">已经中断了 2 天，<br/>这没什么大不了的。<br/>花一分钟，重新找回节奏？</p>
+                </div>
+                <div style="flex:1"></div>
+                <div class="padding" style="display:flex; flex-direction:column; gap:15px;">
+                    <button class="btn">我想继续尝试</button>
+                    <button class="btn btn-outline" style="border-color:rgba(0,0,0,0.1); color:#666;">进入重启决策</button>
+                </div>
+            </div>
+        </div>
+
+        <div class="step-box">
+            <div class="step-label">STEP 05. 决定重启</div>
+            <div class="step-desc">核心差异化页面。化解内疚感，将中断转化为新芽。</div>
+            <div class="phone">
+                <div class="padding">
+                    <h2 style="font-weight:300; margin-bottom:10px;">整理心情，重新出发</h2>
+                    <p style="font-size:13px; color:var(--text-muted);">之前的 45 天坚持依然留在树干上，<br/>我们要在这里开出一朵新芽。</p>
+                </div>
+                <div style="padding: 0 30px;">
+                    <div class="glass-card" style="margin-bottom:20px; border-left:4px solid var(--primary-sage);">
+                        <h4 style="font-size:16px;">局部重启</h4>
+                        <p style="font-size:12px; color:var(--text-muted); margin-top:5px;">保持当前 10 天周期进度，仅重置今日任务。</p>
+                    </div>
+                    <div class="glass-card">
+                        <h4 style="font-size:16px;">全局轻重启</h4>
+                        <p style="font-size:12px; color:var(--text-muted); margin-top:5px;">当前周期清零，任务量自动减半 3 天。</p>
+                    </div>
+                    <div style="margin-top:30px; display:flex; justify-content:space-between; align-items:center; padding:10px;">
+                        <span style="font-size:14px;">开启“任务减半”保护模式</span>
+                        <div style="width:40px; height:20px; background:var(--primary-sage); border-radius:10px;"></div>
+                    </div>
+                </div>
+                <div style="flex:1"></div>
+                <div class="padding"><button class="btn">确认重启 · 领取新芽</button></div>
+            </div>
+        </div>
+
+        <div class="step-box">
+            <div class="step-label">STEP 06. 见证成长</div>
+            <div class="step-desc">回望 360 天全景。每一个新芽都是坚持过的勋章。</div>
+            <div class="phone">
+                <div class="padding">
+                    <h2 style="font-weight:300;">你的 360 天森林</h2>
+                </div>
+                <div style="flex:1; padding:0 30px;">
+                    <div class="glass-card" style="height:350px; display:flex; align-items:center; justify-content:center; flex-direction:column;">
+                        <svg viewBox="0 0 200 200" width="100%">
+                            <path d="M100,180 Q100,140 105,100 T110,40" fill="none" stroke="#8BA88E" stroke-width="3" />
+                            <circle class="sprout-anim" cx="102" cy="135" r="4" />
+                            <circle class="sprout-anim" cx="106" cy="80" r="4" style="animation-delay: 0.5s;" />
+                            <text x="50" y="190" font-size="10" fill="#8BA88E">累计灌溉: 128天</text>
+                        </svg>
+                        <p style="font-size:12px; color:var(--text-muted); margin-top:20px;">已获得 2 枚重启新芽</p>
+                    </div>
+                    <div style="margin-top:20px; display:grid; grid-template-columns:1fr 1fr; gap:15px;">
+                        <div class="glass-card" style="padding:15px; text-align:center;">
+                            <span style="font-size:20px; color:var(--primary-sage);">85%</span>
+                            <p style="font-size:10px;">完成率</p>
+                        </div>
+                        <div class="glass-card" style="padding:15px; text-align:center;">
+                            <span style="font-size:20px; color:var(--primary-sage);">4</span>
+                            <p style="font-size:10px;">当前周期</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="padding"><button class="btn btn-outline">分享我的成长</button></div>
+            </div>
+        </div>
+
+    </div>
+</body>
+</html>

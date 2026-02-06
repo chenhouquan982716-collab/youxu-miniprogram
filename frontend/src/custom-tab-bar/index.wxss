@@ -1,0 +1,37 @@
+.bottom-nav {
+  display: flex;
+  align-items: center;
+  align-self: stretch;
+  justify-content: space-between;
+  border-top: 2rpx solid #eeeded;
+  box-shadow: 0px -2rpx 24rpx 0px rgba(0,0,0,0.1);
+  background: #ffffff;
+  padding: 0rpx 80rpx;
+  width: 750rpx;
+  min-height: 160rpx;
+  height: auto;
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  z-index: 9999;
+  padding-bottom: calc(16rpx + constant(safe-area-inset-bottom));
+  padding-bottom: calc(16rpx + env(safe-area-inset-bottom));
+  box-sizing: border-box;
+}
+
+.nav-item {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20rpx;
+}
+
+.nav-item:active {
+  opacity: 0.7;
+}
+
+.nav-icon {
+  flex-shrink: 0;
+  width: 48rpx;
+  height: 48rpx;
+}
